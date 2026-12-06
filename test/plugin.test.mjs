@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const AGENTS = ['scout', 'researcher', 'builder', 'refuter', 'debugger'];
-const SKILLS = ['crew', 'crew-handoff', 'crew-takeover', 'grilling', 'grill-with-docs', 'domain-modeling'];
+const SKILLS = ['crew', 'handoff', 'takeover', 'grilling', 'grill-with-docs', 'domain-modeling'];
 const DERIVED = ['grilling', 'grill-with-docs', 'domain-modeling'];
 
 function frontmatter(text) {
@@ -73,7 +73,7 @@ test('C5 skills refer to skills and agents by qualified name', () => {
   for (const a of AGENTS) assert.match(crew, new RegExp(`crew:${a}\\b`), a);
   assert.match(crew, /`crew:grill-with-docs` skill/);
   assert.match(crew, /`crew:domain-modeling` skill/);
-  assert.match(read('skills/crew-takeover/SKILL.md'), /`crew:crew` skill/);
+  assert.match(read('skills/takeover/SKILL.md'), /`crew:crew` skill/);
   const gwd = read('skills/grill-with-docs/SKILL.md');
   assert.match(gwd, /"crew:grilling" and "crew:domain-modeling"/);
   assert.doesNotMatch(gwd, /"grilling"|"domain-modeling"/);

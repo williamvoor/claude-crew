@@ -8,8 +8,8 @@ A Claude Code plugin (`crew`). The main skill is `crew`: the agent orchestrates 
 | `grilling` | A relentless design interview, one round of questions at a time |
 | `grill-with-docs` | `grilling` plus `domain-modeling`: writes ADRs and a glossary as you go |
 | `domain-modeling` | Build and sharpen a project's domain model (`CONTEXT.md`, ADRs) |
-| `crew-handoff` | Hand off a session instead of compacting: writes repo state, decisions, verification and an ordered handover to `.handoff/YYYYMMDD-N.md` (git-ignored) |
-| `crew-takeover` | Take over in a fresh session: reads the latest handoff, checks it against the repo, asks which item to start, and starts it with `crew` |
+| `handoff` | Hand off a session instead of compacting: writes repo state, decisions, verification and an ordered handover to `.handoff/YYYYMMDD-N.md` (git-ignored) |
+| `takeover` | Take over in a fresh session: reads the latest handoff, checks it against the repo, asks which item to start, and starts it with `crew` |
 
 `grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](NOTICE.md).
 
@@ -32,6 +32,6 @@ claude plugin marketplace add williamvoor/claude-crew
 claude plugin install crew@claude-crew
 ```
 
-Invoke as `/crew:crew implement rate limiting on the upload endpoint`. Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:crew-handoff`, and so on.
+Invoke as `/crew:crew implement rate limiting on the upload endpoint`. Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:handoff`, and so on.
 
 To try it from a clone: `claude --plugin-dir .`. macOS and Linux only.
