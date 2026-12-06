@@ -23,6 +23,8 @@ To update, run `claude plugin marketplace update claude-crew`, then `claude plug
 
 The main session is the **orchestrator**. It plans, writes the spec, delegates, triages and integrates. Sub-agents start with no memory of the conversation, so each brief carries the goal, acceptance criteria, known paths and what is out of scope.
 
+**See a real run:** a scout, researcher, builder and refuter add per-project themes to an app, with each agent's token use and the refuter's actual findings. About 470k sub-agent tokens in total. [Read the example run](docs/example-run.md).
+
 ```mermaid
 flowchart LR
     O(("<b>Orchestrator</b><br/>main session<br/>plans · writes spec · triages · integrates"))
