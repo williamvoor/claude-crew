@@ -1,6 +1,96 @@
 # claude-crew
 
-A Claude Code plugin (`crew`). The main skill is `crew`: the agent orchestrates cheap scouts, researchers, a builder and an adversarial refuter around a written spec, instead of doing everything in one context. A Claude-only descendant of [lingua-franca](https://github.com/williamvoor/lingua-franca), which covers other harnesses.
+A Claude Code plugin (`crew`) that orchestrates cheap scouts, researchers, a builder and an adversarial refuter around a written spec, instead of doing everything in one context.
+
+## Install
+
+```sh
+claude plugin marketplace add williamvoor/claude-crew
+claude plugin install crew@claude-crew
+```
+
+Then run it:
+
+```
+/crew:crew implement rate limiting on the upload endpoint
+```
+
+Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:handoff`, and so on. To try it from a clone, run `claude --plugin-dir .`. macOS and Linux only.
+
+To update, run `claude plugin marketplace update claude-crew`, then `claude plugin update crew@claude-crew`.
+
+## How it works
+
+The main session is the **orchestrator**. It plans, writes the spec, delegates, triages and integrates. Sub-agents start with no memory of the conversation, so each brief carries the goal, acceptance criteria, known paths and what is out of scope.
+
+```mermaid
+flowchart LR
+    O(("<b>Orchestrator</b><br/>main session<br/>plans · writes spec · triages · integrates"))
+
+    S["<b>scout</b><br/>haiku · medium<br/>Where is X?"]
+    R["<b>researcher</b><br/>sonnet · medium<br/>What is true about X?"]
+    B["<b>builder</b><br/>opus · low<br/>Implements spec, runs tests"]
+    F["<b>refuter</b><br/>sonnet · high<br/>Adversarial review, no tests"]
+    D["<b>debugger</b><br/>opus · high<br/>Root-causes stubborn bugs"]
+
+    O -- "brief: goal, criteria,<br/>known paths, out of scope" --> S
+    S -- "file:line" --> O
+    O -- "question + scout locations" --> R
+    R -- "tagged facts" --> O
+    O -- "spec, large changes only" --> B
+    B -- "diff, deviations,<br/>test output" --> O
+    O -- "spec + diff/commit range,<br/>never builder's summary" --> F
+    F -- "PASS / PASS-WITH-NOTES / FAIL<br/>+ findings in one pass" --> O
+    O -- "bug survived 2 fixes" --> D
+    D -- "cause + minimal fix" --> O
+
+    classDef orch fill:#e0e7ff,stroke:#4338ca,stroke-width:2px,color:#000
+    classDef haiku fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#000
+    classDef sonnetMed fill:#cffafe,stroke:#0e7490,stroke-width:2px,color:#000
+    classDef sonnetHigh fill:#fef3c7,stroke:#b45309,stroke-width:2px,color:#000
+    classDef opusLow fill:#fce7f3,stroke:#be185d,stroke-width:2px,color:#000
+    classDef opusHigh fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#000
+    class O orch
+    class S haiku
+    class R sonnetMed
+    class F sonnetHigh
+    class B opusLow
+    class D opusHigh
+```
+
+### The pipeline
+
+The target is one review and at most one fix round. The user approves the spec before anything is built.
+
+```mermaid
+flowchart TD
+    Start([Task]) --> Loc["1. Locate<br/>scout"]
+    Start --> Ext["2. Facts about the outside world<br/>researcher"]
+    Loc --> Cb["2. Facts about this codebase<br/>researcher"]
+    Cb --> Spec
+    Ext --> Spec
+    Spec["3. Write spec<br/>(grill first if the user must decide)"] --> Appr{"User approves<br/>the spec?"}
+    Appr -- "changes" --> Spec
+    Appr -- yes --> Size{"4. Large change?<br/>5+ files, new module,<br/>500+ lines"}
+    Size -- no --> Self["Orchestrator builds"]
+    Size -- yes --> Bld["builder"]
+    Self --> Triv{Trivial?}
+    Triv -- yes --> Final
+    Triv -- no --> Ref
+    Bld --> Ref["5. refuter<br/>spec + diff only"]
+    Ref --> Tri{"6. Triage"}
+    Tri -- "fix" --> Fix["One fix round"]
+    Tri -- "spec" --> Amend["Amend spec"]
+    Tri -- "reject / defer" --> Final
+    Fix -. "2 failed fixes" .-> Dbg["debugger"]
+    Dbg --> Fix
+    Fix --> Final
+    Amend --> Final
+    Ref -- "2nd FAIL" --> Spec
+    Final["Rerun full test suite"] --> Done([Integrate])
+```
+
+## Skills
 
 | Skill | What it does |
 |---|---|
@@ -10,8 +100,6 @@ A Claude Code plugin (`crew`). The main skill is `crew`: the agent orchestrates 
 | `domain-modeling` | Build and sharpen a project's domain model (`CONTEXT.md`, ADRs) |
 | `handoff` | Hand off a session instead of compacting: writes repo state, decisions, verification and an ordered handover to `.handoff/YYYYMMDD-N.md` (git-ignored) |
 | `takeover` | Take over in a fresh session: reads the latest handoff, checks it against the repo, asks which item to start, and starts it with `crew` |
-
-`grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](NOTICE.md).
 
 ## Agents
 
@@ -25,13 +113,8 @@ A Claude Code plugin (`crew`). The main skill is `crew`: the agent orchestrates 
 
 Read-only roles (scout, researcher, refuter) have no edit tools, but they keep `Bash`, so they can still write through the shell.
 
-## Install
+## Credits
 
-```sh
-claude plugin marketplace add williamvoor/claude-crew
-claude plugin install crew@claude-crew
-```
+A Claude-only descendant of [lingua-franca](https://github.com/williamvoor/lingua-franca), which covers other harnesses.
 
-Invoke as `/crew:crew implement rate limiting on the upload endpoint`. Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:handoff`, and so on.
-
-To try it from a clone: `claude --plugin-dir .`. macOS and Linux only.
+`grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](NOTICE.md).
