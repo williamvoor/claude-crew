@@ -1,0 +1,10 @@
+{
+  "name": "crew",
+  "version": "0.1.0",
+  "description": "Multi-agent pipeline for Claude Code: scout, researcher, builder, refuter and debugger around a written spec, plus grilling and domain-modeling skills",
+  "author": { "name": "William Voorsluys" },
+  "homepage": "https://github.com/williamvoor/claude-crew#readme",
+  "repository": "https://github.com/williamvoor/claude-crew",
+  "license": "MIT",
+  "keywords": ["subagents", "skills", "orchestration", "spec-driven"]
+}
