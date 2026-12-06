@@ -105,6 +105,6 @@ Read-only roles (scout, researcher, refuter) have no edit tools, but they keep `
 
 ## Credits
 
-A Claude-only descendant of [lingua-franca](https://github.com/williamvoor/lingua-franca), which covers other harnesses.
+A Claude-only descendant of lingua-franca, which covers other harnesses.
 
 `grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](NOTICE.md).
