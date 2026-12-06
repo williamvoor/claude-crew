@@ -15,7 +15,7 @@ Then run it:
 /crew:crew implement rate limiting on the upload endpoint
 ```
 
-Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:handoff`, and so on. To try it from a clone, run `claude --plugin-dir .`. macOS and Linux only.
+Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:handoff`, and so on. To try it from a clone, run `claude --plugin-dir .`.
 
 To update, run `claude plugin marketplace update claude-crew`, then `claude plugin update crew@claude-crew`.
 
