@@ -2,15 +2,15 @@
 
 A condensed `/crew:crew` session on a real project (names changed). The app had one hard-coded colour palette, and the user wanted each project to pick its own theme.
 
-Numbers are the sub-agents' own usage reports. The orchestrator's tokens are not included.
+Numbers are the sub-agents' own usage reports. The orchestrator's are not included.
 
-| Step | Agent | Tokens | Tool calls | Time |
-|---|---|---:|---:|---:|
-| 1. Locate | `crew:scout` (haiku) | 74,428 | 23 | 1m 29s |
-| 2. Facts | `crew:researcher` (sonnet) | 131,015 | 46 | 3m 31s |
-| 4. Build | `crew:builder` (opus) | 152,482 | 60 | 17m 44s |
-| 5. Refute | `crew:refuter` (sonnet) | 115,519 | 28 | 3m 35s |
-| | **Total** | **473,444** | **157** | |
+| Step | Agent | Tool calls | Time |
+|---|---|---:|---:|
+| 1. Locate | `crew:scout` (haiku) | 23 | 1m 29s |
+| 2. Facts | `crew:researcher` (sonnet) | 46 | 3m 31s |
+| 4. Build | `crew:builder` (opus) | 60 | 17m 44s |
+| 5. Refute | `crew:refuter` (sonnet) | 28 | 3m 35s |
+| | **Total** | **157** | |
 
 ```
 > /crew:crew make the theme configurable. The current palette is just one of
@@ -65,4 +65,4 @@ Four findings were real defects. The orchestrator sent them to the same builder,
 
 The fixes were mechanical and tested, so there was no second review. The orchestrator then reran every suite itself on the final tree: agent 1950, server 453, client 540 plus 5 end-to-end tests, and the build. All passed.
 
-The same session then repeated the pipeline for a follow-up feature, with a second researcher, builder and refuter (413,195 more tokens across 3 more agents).
+The same session then repeated the pipeline for a follow-up feature, with a second researcher, builder and refuter.
