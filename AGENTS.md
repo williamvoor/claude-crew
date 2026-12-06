@@ -21,4 +21,3 @@ claude --plugin-dir .             # try it locally
 - **`AskUserQuestion` fits only discrete choices** (at most 4 questions per call, 2–4 options each). Keep a markdown fallback.
 - **Releases are git tags** (`vX.Y.Z`) matching `version` in `plugin.json`.
 - **Commit messages** follow `.gitmessage`. Enable it once with `git config commit.template .gitmessage`.
-- **macOS and Linux only.**
