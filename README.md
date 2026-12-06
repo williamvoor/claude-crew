@@ -63,31 +63,21 @@ flowchart LR
 The target is one review and at most one fix round. The user approves the spec before anything is built.
 
 ```mermaid
-flowchart TD
+flowchart LR
     Start([Task]) --> Loc["1. Locate<br/>scout"]
-    Start --> Ext["2. Facts about the outside world<br/>researcher"]
-    Loc --> Cb["2. Facts about this codebase<br/>researcher"]
-    Cb --> Spec
-    Ext --> Spec
-    Spec["3. Write spec<br/>(grill first if the user must decide)"] --> Appr{"User approves<br/>the spec?"}
+    Loc --> Facts["2. Facts<br/>researcher"]
+    Facts --> Spec["3. Spec<br/>(grill first if the<br/>user must decide)"]
+    Spec --> Appr{"User<br/>approves?"}
     Appr -- "changes" --> Spec
-    Appr -- yes --> Size{"4. Large change?<br/>5+ files, new module,<br/>500+ lines"}
-    Size -- no --> Self["Orchestrator builds"]
-    Size -- yes --> Bld["builder"]
-    Self --> Triv{Trivial?}
-    Triv -- yes --> Final
-    Triv -- no --> Ref
-    Bld --> Ref["5. refuter<br/>spec + diff only"]
+    Appr -- yes --> Build["4. Build<br/>orchestrator, or builder<br/>if 5+ files / 500+ lines"]
+    Build --> Ref["5. Refute<br/>spec + diff only"]
     Ref --> Tri{"6. Triage"}
-    Tri -- "fix" --> Fix["One fix round"]
-    Tri -- "spec" --> Amend["Amend spec"]
-    Tri -- "reject / defer" --> Final
-    Fix -. "2 failed fixes" .-> Dbg["debugger"]
-    Dbg --> Fix
-    Fix --> Final
-    Amend --> Final
-    Ref -- "2nd FAIL" --> Spec
-    Final["Rerun full test suite"] --> Done([Integrate])
+    Tri -- "fix: one round" --> Build
+    Tri -- "spec" --> Spec
+    Tri -- "reject / defer" --> Final["Rerun full<br/>test suite"]
+    Build -. "2 failed fixes" .-> Dbg["debugger"]
+    Dbg -.-> Build
+    Final --> Done([Integrate])
 ```
 
 ## Skills
