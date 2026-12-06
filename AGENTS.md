@@ -20,4 +20,5 @@ claude --plugin-dir .             # try it locally
 - **Respect upstream licences.** `grilling`, `grill-with-docs` and `domain-modeling` derive from `mattpocock/skills` (MIT). Each keeps its `NOTICE.md`; the root `NOTICE.md` lists every derived file; keep the README credit.
 - **`AskUserQuestion` fits only discrete choices** (at most 4 questions per call, 2–4 options each). Keep a markdown fallback.
 - **Releases are git tags** (`vX.Y.Z`) matching `version` in `plugin.json`.
+- **Commit messages** follow `.gitmessage`. Enable it once with `git config commit.template .gitmessage`.
 - **macOS and Linux only.**
