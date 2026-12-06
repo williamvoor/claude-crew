@@ -1,6 +1,6 @@
 # claude-crew
 
-A Claude Code plugin (`crew`) that orchestrates cheap scouts, researchers, a builder and an adversarial refuter around a written spec, instead of doing everything in one context.
+A Claude Code plugin (`crew`) that questions you on the decisions first and writes them down as a spec and ADRs. The orchestrator runs on your session model (Opus or Fable at medium effort is recommended). It hands each job to the cheapest model that can do it well: Haiku scouts find the code, Sonnet researchers establish the facts, an Opus builder implements the spec, and a Sonnet refuter tries to break it. Long before the context fills up, a handoff lets a fresh session take over instead of compacting.
 
 ## Install
 
