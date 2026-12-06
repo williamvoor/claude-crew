@@ -98,8 +98,8 @@ flowchart LR
 | `crew:scout` | haiku | Finds files, symbols, call sites. Reports `file:line`, never contents |
 | `crew:researcher` | sonnet | Establishes facts from docs and source, tagged VERIFIED/UNVERIFIED |
 | `crew:builder` | opus (low effort) | Implements a written spec and runs its tests |
-| `crew:refuter` | sonnet | Adversarial review of the diff against the spec |
-| `crew:debugger` | opus | Root-causes bugs that survived two fix attempts |
+| `crew:refuter` | sonnet (high effort) | Adversarial review of the diff against the spec |
+| `crew:debugger` | opus (high effort) | Root-causes bugs that survived two fix attempts |
 
 Read-only roles (scout, researcher, refuter) have no edit tools, but they keep `Bash`, so they can still write through the shell.
 
