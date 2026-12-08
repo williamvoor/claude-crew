@@ -33,6 +33,7 @@ test('C1 manifests parse and agree on the plugin name', () => {
   assert.equal(plugin.name, 'spec-crew');
   assert.ok(!plugin.name.startsWith('claude-'));
   assert.ok(plugin.version);
+  assert.equal(plugin.documentationUrl, 'https://github.com/williamvoor/claude-crew#readme');
   assert.equal(market.plugins[0].name, plugin.name);
   assert.equal(market.plugins[0].source, './plugins/spec-crew');
   assert.deepEqual(market.renames, { crew: 'spec-crew' });
