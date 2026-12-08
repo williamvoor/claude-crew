@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "crew",
-      "source": "./",
+      "source": "./plugins/crew",
       "description": "Multi-agent pipeline for Claude Code: scout, researcher, builder, refuter and debugger around a written spec, plus grilling and domain-modeling skills"
     }
   ]

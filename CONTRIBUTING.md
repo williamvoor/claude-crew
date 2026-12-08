@@ -1,15 +1,16 @@
 # Contributing
 
-Thanks for helping. `claude-crew` is a Claude Code plugin made of markdown (`skills/`, `agents/`) and manifests (`.claude-plugin/`). Read `CONTEXT.md` and `docs/adr/` first.
+Thanks for helping. `claude-crew` is a Claude Code plugin made of markdown (`skills/`, `agents/`) and a manifest (`.claude-plugin/plugin.json`), all under `plugins/crew/`. The root holds the marketplace manifest and development files. Read `CONTEXT.md` and `docs/adr/` first.
 
 ## Before you open a PR
 
 ```sh
 npm test
 claude plugin validate . --strict
+claude plugin validate plugins/crew --strict --profile directory
 ```
 
-Both must pass. To try your change, run `claude --plugin-dir .`.
+All must pass. To try your change, run `claude --plugin-dir plugins/crew`.
 
 ## Rules
 
@@ -17,7 +18,8 @@ Both must pass. To try your change, run `claude --plugin-dir .`.
 - Use model aliases (`opus`, `sonnet`, `haiku`), never exact model IDs.
 - No user paths such as `~/.claude/agents/` in skills.
 - `AskUserQuestion` suits only discrete choices (at most 4 questions per call, 2-4 options each). Keep a markdown fallback.
-- `grilling`, `grill-with-docs` and `domain-modeling` are derived from `mattpocock/skills` (MIT). Keep each `NOTICE.md`, keep the root `NOTICE.md` listing every derived file, and keep the README credit.
+- `grilling`, `grill-with-docs` and `domain-modeling` are derived from `mattpocock/skills` (MIT). Keep each `NOTICE.md`, keep `plugins/crew/NOTICE.md` listing every derived file, and keep the README credit.
+- Only Markdown, JSON, `LICENSE` and the icon go in `plugins/crew/`. Scripts, package files and `CLAUDE.md`/`AGENTS.md` stay at the root.
 - Add a regression test with each bug fix, and add tests with new behaviour.
 
 ## Commits and PRs
@@ -28,4 +30,4 @@ Both must pass. To try your change, run `claude --plugin-dir .`.
 
 ## Releases
 
-Maintainer only: bump `version` in `.claude-plugin/plugin.json` and `package.json`, update `CHANGELOG.md`, then tag `vX.Y.Z` on the merge commit.
+Maintainer only: bump `version` in `plugins/crew/.claude-plugin/plugin.json` and `package.json`, update `CHANGELOG.md`, then tag `vX.Y.Z` on the merge commit.
