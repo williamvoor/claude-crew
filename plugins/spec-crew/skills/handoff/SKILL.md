@@ -1,12 +1,12 @@
 ---
 name: handoff
-description: Hand off the current session, as an alternative to compacting the context. Writes .handoff/YYYYMMDD-N.md with repo state, a summary, decisions, user preferences, verification, gotchas, key files and an ordered handover, so a fresh session can continue with crew:takeover.
+description: Hand off the current session, as an alternative to compacting the context. Writes .handoff/YYYYMMDD-N.md with repo state, a summary, decisions, user preferences, verification, gotchas, key files and an ordered handover, so a fresh session can continue with spec-crew:takeover.
 disable-model-invocation: true
 ---
 
 # handoff
 
-Hand off this session: write what a fresh agent needs to continue, to a new file in `.handoff/`. This replaces compacting the context; a fresh session picks it up with `crew:takeover`.
+Hand off this session: write what a fresh agent needs to continue, to a new file in `.handoff/`. This replaces compacting the context; a fresh session picks it up with `spec-crew:takeover`.
 
 ## Instructions
 
@@ -15,7 +15,7 @@ Hand off this session: write what a fresh agent needs to continue, to a new file
 3. Path: `.handoff/YYYYMMDD-N.md` at the repo root (`git rev-parse --show-toplevel`), else in the working directory. `N` is one past the highest existing N for today, compared as a number, or `1`.
 4. Create `.handoff/` if needed. If `.handoff/.gitignore` is missing, write it with the single line `*`. Then write the file and tell the user its path.
 
-**Keep it lean.** The next session already loads CLAUDE.md and AGENTS.md, and `crew:takeover` re-runs `git status`. Write each fact once, in one section. Leave out what those already hold, finished work that doesn't affect what comes next, and the story of how the session got here. Keep the detail that would cost a search or a wrong turn to rediscover.
+**Keep it lean.** The next session already loads CLAUDE.md and AGENTS.md, and `spec-crew:takeover` re-runs `git status`. Write each fact once, in one section. Leave out what those already hold, finished work that doesn't affect what comes next, and the story of how the session got here. Keep the detail that would cost a search or a wrong turn to rediscover.
 
 ## Format
 
@@ -65,7 +65,7 @@ Open questions:
 
 Rules:
 
-- **Repo state**: outside a git repo, write `Not a git repo` and omit the three lines. Detached HEAD: `Branch: (detached)`; no commits: `HEAD: (no commits)`. Keep the `Branch:` label exactly; `crew:takeover` matches on it.
+- **Repo state**: outside a git repo, write `Not a git repo` and omit the three lines. Detached HEAD: `Branch: (detached)`; no commits: `HEAD: (no commits)`. Keep the `Branch:` label exactly; `spec-crew:takeover` matches on it.
 - Omit **User preferences**, **Gotchas** or **Open questions** when empty.
 - **Key files**: only those the next agent needs, not ones read for background. Add line numbers where they save a search.
 - **Handover**: pending items only. `blocked` names what it waits on; `needs-user` names the decision.

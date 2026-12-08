@@ -20,8 +20,8 @@ builds. If the task is unclear, ask the user before starting.
 | `debugger`   | top (opus)             | Root-cause a bug that survived two ordinary fix attempts. |
 
 The agents ship in this plugin's `agents/` folder. Start them by their qualified names
-(`crew:scout`, `crew:researcher`, `crew:builder`, `crew:refuter`, `crew:debugger`), and the
-other skills as `crew:grill-with-docs` and `crew:domain-modeling`.
+(`spec-crew:scout`, `spec-crew:researcher`, `spec-crew:builder`, `spec-crew:refuter`, `spec-crew:debugger`), and the
+other skills as `spec-crew:grill-with-docs` and `spec-crew:domain-modeling`.
 
 **When to delegate:** the search space is unknown, the reading is bulky, or you want an
 independent judgment. Send a scout for any search whose locations you don't know,
@@ -56,12 +56,12 @@ rediscovered at the next agent's price.
    **Revisions**.
 
    Scale it: a large or load-bearing change gets a spec file and an ADR for each
-   decision that meets the bar in the `crew:domain-modeling` skill's `ADR-FORMAT.md` ("When to
+   decision that meets the bar in the `spec-crew:domain-modeling` skill's `ADR-FORMAT.md` ("When to
    offer an ADR"; also its template). A small change gets a short spec in the refuter's
    brief.
 
    If the spec hinges on decisions only the user can make (ambiguous requirements,
-   trade-offs, scope), run the `crew:grill-with-docs` skill before writing the spec,
+   trade-offs, scope), run the `spec-crew:grill-with-docs` skill before writing the spec,
    yourself in the main session and never in a sub-agent, and record the outcomes under Decisions. Without that skill,
    ask directly. Skip it when the code or the request resolves the ambiguity.
 

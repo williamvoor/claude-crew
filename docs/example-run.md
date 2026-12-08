@@ -1,19 +1,19 @@
 # Example run
 
-A condensed `/crew:crew` session on a real project (names changed). The app had one hard-coded colour palette, and the user wanted each project to pick its own theme.
+A condensed `/spec-crew:crew` session on a real project (names changed). The app had one hard-coded colour palette, and the user wanted each project to pick its own theme.
 
 Numbers are the sub-agents' own usage reports. The orchestrator's are not included.
 
 | Step | Agent | Tool calls | Time |
 |---|---|---:|---:|
-| 1. Locate | `crew:scout` (haiku) | 23 | 1m 29s |
-| 2. Facts | `crew:researcher` (sonnet) | 46 | 3m 31s |
-| 4. Build | `crew:builder` (opus) | 60 | 17m 44s |
-| 5. Refute | `crew:refuter` (sonnet) | 28 | 3m 35s |
+| 1. Locate | `spec-crew:scout` (haiku) | 23 | 1m 29s |
+| 2. Facts | `spec-crew:researcher` (sonnet) | 46 | 3m 31s |
+| 4. Build | `spec-crew:builder` (opus) | 60 | 17m 44s |
+| 5. Refute | `spec-crew:refuter` (sonnet) | 28 | 3m 35s |
 | | **Total** | **157** | |
 
 ```
-> /crew:crew make the theme configurable. The current palette is just one of
+> /spec-crew:crew make the theme configurable. The current palette is just one of
 > the colour themes I have.
 ```
 

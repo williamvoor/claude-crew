@@ -17,7 +17,7 @@ Parts of this plugin are derived from [mattpocock/skills](https://github.com/mat
 | File | Upstream | Modifications |
 |---|---|---|
 | `skills/grilling/SKILL.md` | `skills/productivity/grilling/SKILL.md` | "Word each question so \"yes\" accepts…" replaced by the `AskUserQuestion` paragraph; "with a fresh context window" removed |
-| `skills/grill-with-docs/SKILL.md` | `skills/engineering/grill-with-docs/` | Skill names qualified with the plugin prefix (`crew:grilling`, `crew:domain-modeling`) |
+| `skills/grill-with-docs/SKILL.md` | `skills/engineering/grill-with-docs/` | Skill names qualified with the plugin prefix (`spec-crew:grilling`, `spec-crew:domain-modeling`) |
 | `skills/domain-modeling/SKILL.md` | `skills/engineering/domain-modeling/SKILL.md` | GLOSSARY renamed to CONTEXT; description changed |
 | `skills/domain-modeling/CONTEXT-FORMAT.md` | `GLOSSARY-FORMAT.md` | renamed; GLOSSARY renamed to CONTEXT; further edits |
 | `skills/domain-modeling/ADR-FORMAT.md` | same path | none |

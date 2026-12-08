@@ -1,10 +1,11 @@
 # Changelog
 
-All notable changes to this plugin. Versions match `version` in `plugins/crew/.claude-plugin/plugin.json` and the `vX.Y.Z` git tag.
+All notable changes to this plugin. Versions match `version` in `plugins/spec-crew/.claude-plugin/plugin.json` and the `vX.Y.Z` git tag.
 
 ## Unreleased
 
-- The plugin moved to `plugins/crew/` so it can be submitted to the Claude plugin directory. Install with the same commands as before.
+- Renamed the plugin to `spec-crew`, because `crew` clashes with another organization's plugin in the Claude plugin directory. Skills and agents are now `/spec-crew:<skill>` and `spec-crew:<agent>`, and new installs use `spec-crew@claude-crew`. Existing `crew@claude-crew` installs should migrate on the next `claude plugin marketplace update claude-crew`; if one doesn't, uninstall `crew@claude-crew` and install `spec-crew@claude-crew`.
+- The plugin moved to `plugins/spec-crew/` so it can be submitted to the Claude plugin directory.
 - Added a plugin icon.
 
 ## 0.1.0

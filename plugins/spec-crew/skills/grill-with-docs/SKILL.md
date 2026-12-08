@@ -4,4 +4,4 @@ description: A relentless interview to sharpen a plan or design, which also crea
 disable-model-invocation: true
 ---
 
-Call the Skill tool twice, for "crew:grilling" and "crew:domain-modeling".
+Call the Skill tool twice, for "spec-crew:grilling" and "spec-crew:domain-modeling".
