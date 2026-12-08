@@ -15,7 +15,7 @@ Then run it:
 /crew:crew implement rate limiting on the upload endpoint
 ```
 
-Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:handoff`, and so on. To try it from a clone, run `claude --plugin-dir .`.
+Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:handoff`, and so on. To try it from a clone, run `claude --plugin-dir plugins/crew`.
 
 To update, run `claude plugin marketplace update claude-crew`, then `claude plugin update crew@claude-crew`.
 
@@ -109,4 +109,4 @@ Read-only roles (scout, researcher, refuter) have no edit tools, but they keep `
 
 A Claude-only descendant of lingua-franca, which covers other harnesses.
 
-`grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](NOTICE.md).
+`grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](plugins/crew/NOTICE.md).

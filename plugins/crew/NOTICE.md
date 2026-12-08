@@ -1,6 +1,6 @@
 # Attribution
 
-Parts of this repository are derived from [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT License:
+Parts of this plugin are derived from [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT License:
 
 > MIT License
 >
@@ -24,4 +24,4 @@ Parts of this repository are derived from [mattpocock/skills](https://github.com
 
 Each derived skill folder also carries its own `NOTICE.md`, so a skill folder copied on its own keeps its credit.
 
-Everything else is original and covered by the root `LICENSE`.
+Everything else is original and covered by the `LICENSE` in this folder.

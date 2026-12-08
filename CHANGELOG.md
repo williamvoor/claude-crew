@@ -1,6 +1,11 @@
 # Changelog
 
-All notable changes to this plugin. Versions match `version` in `.claude-plugin/plugin.json` and the `vX.Y.Z` git tag.
+All notable changes to this plugin. Versions match `version` in `plugins/crew/.claude-plugin/plugin.json` and the `vX.Y.Z` git tag.
+
+## Unreleased
+
+- The plugin moved to `plugins/crew/` so it can be submitted to the Claude plugin directory. Install with the same commands as before.
+- Added a plugin icon.
 
 ## 0.1.0
 
