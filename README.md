@@ -1,23 +1,23 @@
 # claude-crew
 
-A Claude Code plugin (`crew`) that questions you on the decisions first and writes them down as a spec and ADRs. The orchestrator runs on your session model (Opus or Fable at medium effort is recommended). It hands each job to the cheapest model that can do it well: Haiku scouts find the code, Sonnet researchers establish the facts, an Opus builder implements the spec, and a Sonnet refuter tries to break it. Long before the context fills up, a handoff lets a fresh session take over instead of compacting.
+A Claude Code plugin (`spec-crew`) that questions you on the decisions first and writes them down as a spec and ADRs. The orchestrator runs on your session model (Opus or Fable at medium effort is recommended). It hands each job to the cheapest model that can do it well: Haiku scouts find the code, Sonnet researchers establish the facts, an Opus builder implements the spec, and a Sonnet refuter tries to break it. Long before the context fills up, a handoff lets a fresh session take over instead of compacting.
 
 ## Install
 
 ```sh
 claude plugin marketplace add williamvoor/claude-crew
-claude plugin install crew@claude-crew
+claude plugin install spec-crew@claude-crew
 ```
 
 Then run it:
 
 ```
-/crew:crew implement rate limiting on the upload endpoint
+/spec-crew:crew implement rate limiting on the upload endpoint
 ```
 
-Skills are namespaced by the plugin name: `/crew:grilling`, `/crew:handoff`, and so on. To try it from a clone, run `claude --plugin-dir plugins/crew`.
+Skills are namespaced by the plugin name: `/spec-crew:grilling`, `/spec-crew:handoff`, and so on. To try it from a clone, run `claude --plugin-dir plugins/spec-crew`.
 
-To update, run `claude plugin marketplace update claude-crew`, then `claude plugin update crew@claude-crew`.
+To update, run `claude plugin marketplace update claude-crew`, then `claude plugin update spec-crew@claude-crew`.
 
 ## How it works
 
@@ -97,11 +97,11 @@ flowchart LR
 
 | Agent | Model | Use for |
 |---|---|---|
-| `crew:scout` | haiku | Finds files, symbols, call sites. Reports `file:line`, never contents |
-| `crew:researcher` | sonnet | Establishes facts from docs and source, tagged VERIFIED/UNVERIFIED |
-| `crew:builder` | opus (low effort) | Implements a written spec and runs its tests |
-| `crew:refuter` | sonnet (high effort) | Adversarial review of the diff against the spec |
-| `crew:debugger` | opus (high effort) | Root-causes bugs that survived two fix attempts |
+| `spec-crew:scout` | haiku | Finds files, symbols, call sites. Reports `file:line`, never contents |
+| `spec-crew:researcher` | sonnet | Establishes facts from docs and source, tagged VERIFIED/UNVERIFIED |
+| `spec-crew:builder` | opus (low effort) | Implements a written spec and runs its tests |
+| `spec-crew:refuter` | sonnet (high effort) | Adversarial review of the diff against the spec |
+| `spec-crew:debugger` | opus (high effort) | Root-causes bugs that survived two fix attempts |
 
 Read-only roles (scout, researcher, refuter) have no edit tools, but they keep `Bash`, so they can still write through the shell.
 
@@ -109,4 +109,4 @@ Read-only roles (scout, researcher, refuter) have no edit tools, but they keep `
 
 A Claude-only descendant of lingua-franca, which covers other harnesses.
 
-`grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](plugins/crew/NOTICE.md).
+`grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](plugins/spec-crew/NOTICE.md).
