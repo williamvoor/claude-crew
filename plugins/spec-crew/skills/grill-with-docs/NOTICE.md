@@ -14,4 +14,4 @@ Files in this folder marked below are derived from [mattpocock/skills](https://g
 
 ## Derived files and modifications
 
-- `SKILL.md`: the skill names it calls are qualified with the plugin prefix (`crew:grilling`, `crew:domain-modeling`).
+- `SKILL.md`: the skill names it calls are qualified with the plugin prefix (`spec-crew:grilling`, `spec-crew:domain-modeling`).

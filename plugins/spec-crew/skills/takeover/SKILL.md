@@ -1,12 +1,12 @@
 ---
 name: takeover
-description: Take over from a previous session by reading the latest handoff in .handoff/ (written by crew:handoff), checking it against the repo as it is now, asking which pending item to start (or none), and starting it with crew.
+description: Take over from a previous session by reading the latest handoff in .handoff/ (written by spec-crew:handoff), checking it against the repo as it is now, asking which pending item to start (or none), and starting it with crew.
 disable-model-invocation: true
 ---
 
 # takeover
 
-Take over from a previous session. `crew:handoff` writes a handoff to `.handoff/` in place of compacting the context; this skill reads the latest one, checks it against the repo, and turns its handover into an agenda.
+Take over from a previous session. `spec-crew:handoff` writes a handoff to `.handoff/` in place of compacting the context; this skill reads the latest one, checks it against the repo, and turns its handover into an agenda.
 
 ## Instructions
 
@@ -30,8 +30,8 @@ Take over from a previous session. `crew:handoff` writes a handoff to `.handoff/
    - Open questions marked "User decides" may go in the same call as extra questions, if they have discrete answers.
 
    Without the tool, ask in markdown as a numbered list, with "Nothing for now" as the last entry.
-6. **Start the chosen item with `crew:crew`.**
+6. **Start the chosen item with `spec-crew:crew`.**
    - If the user picks "Nothing for now", stop: do nothing more and return to the prompt.
-   - Otherwise, invoke the `crew:crew` skill with the chosen item as the task, plus the decisions, user preferences, gotchas and key files from the handoff that bear on it. If the item was `needs-user`, include the user's answer. If `crew:crew` can't be invoked, say so and ask the user to run `/crew:crew` themselves.
-   - Do this even for small items; `crew:crew` itself decides whether to delegate.
+   - Otherwise, invoke the `spec-crew:crew` skill with the chosen item as the task, plus the decisions, user preferences, gotchas and key files from the handoff that bear on it. If the item was `needs-user`, include the user's answer. If `spec-crew:crew` can't be invoked, say so and ask the user to run `/spec-crew:crew` themselves.
+   - Do this even for small items; `spec-crew:crew` itself decides whether to delegate.
 7. Do not modify the handoff file.

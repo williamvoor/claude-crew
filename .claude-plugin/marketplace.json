@@ -1,12 +1,13 @@
 {
   "name": "claude-crew",
   "owner": { "name": "William Voorsluys" },
-  "metadata": { "description": "The crew plugin for Claude Code" },
+  "metadata": { "description": "The spec-crew plugin for Claude Code" },
   "plugins": [
     {
-      "name": "crew",
-      "source": "./plugins/crew",
+      "name": "spec-crew",
+      "source": "./plugins/spec-crew",
       "description": "Multi-agent pipeline for Claude Code: scout, researcher, builder, refuter and debugger around a written spec, plus grilling and domain-modeling skills"
     }
-  ]
+  ],
+  "renames": { "crew": "spec-crew" }
 }

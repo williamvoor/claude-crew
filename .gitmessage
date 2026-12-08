@@ -7,7 +7,7 @@
 #   - What: the behaviour that changes for users of the plugin's skills
 #     and agents. Leave the line-by-line detail to the diff.
 #   - Trade-offs, follow-ups, or manual steps (e.g. bump `version` in
-#     plugin.json, run `claude plugin update crew`, remove a stale file
+#     plugin.json, run `claude plugin update spec-crew`, remove a stale file
 #     by hand).
 #   - The spec and criteria IDs, if any: "Spec adds C6-C7."
 #
