@@ -22,5 +22,6 @@ claude --plugin-dir plugins/spec-crew  # try it locally
 - **`AskUserQuestion` fits only discrete choices** (at most 4 questions per call, 2–4 options each). Keep a markdown fallback.
 - **Only Markdown, JSON, `LICENSE` and the icon go in `plugins/spec-crew/`.** The directory refuses code, package manifests and `CLAUDE.md`/`AGENTS.md` from unverified organizations; keep dev files at the root (test C6, ADR 0002).
 - **The directory's automated review matches words**, so it refuses harmless text. Keep install steps, shell commands, package manager names, `$VARIABLES` and settings or credentials file names out of `plugins/spec-crew/`; describe the action in prose, and put setup in the root README (test C21).
+- **`handoff` never records user preferences.** The [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) (1G) bans building user profiles or changing Claude's behavior across sessions; carry only constraints on the pending work (test C26).
 - **Releases are git tags** (`vX.Y.Z`) matching `version` in `plugins/spec-crew/.claude-plugin/plugin.json`.
 - **Commit messages** follow `.gitmessage`. Enable it once with `git config commit.template .gitmessage`.
