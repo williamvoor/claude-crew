@@ -233,7 +233,12 @@ test('C21 no shipped text trips the plugin directory word check', () => {
     /\b(npm|npx|yarn|pnpm|pip|pipx|brew|cargo|apt|node_modules|lockfiles?)\b/i,
     /\$[A-Za-z_{(]/, /\bCLAUDE_[A-Z_]+/, /settings(\.local)?\.json|\.mcp\.json|\.env\b|\.npmrc|credentials?\b/i,
     /\b(CLAUDE|AGENTS)\.md\b/, /`(git|rg|ls|find|claude|gh|tmux)\b[^`]*`/, /^\/plugin\b/m,
+    /\b(SessionStart|SessionEnd|UserPromptSubmit|PreToolUse|PostToolUse\w*|PermissionRequest|SubagentStart|SubagentStop|PreCompact|PostCompact)\b|\bhooks\.json\b/,
+    /(^|[\s`'"(\[])--[a-z]/i, /&#?\w+;/, /\b(window|document|globalThis|self|parent|top)\.[a-z]/i,
+    /\]\((?![^\s()<>]+\))/, /\]\[|<https?:/,
   ];
+  for (const sample of ['SessionStart', '`--allowedTools`', '${user_config.name}', '&#39;', 'window.top', '[a](b c.md)', '[a](<b>)', '[a][b]', 'CLAUDE.md'])
+    assert.ok(banned.some((re) => re.test(sample)), `no pattern catches ${sample}`);
   for (const path of walk(root)) {
     if (!/\.(md|json)$/.test(path)) continue;
     readFileSync(path, 'utf8').split('\n').forEach((line, i) => {
