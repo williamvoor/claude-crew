@@ -226,3 +226,18 @@ test('C20 every agent works only from its brief', () => {
   assert.ok(!crew.includes('no memory of this conversation'), 'stale memory claim');
   includesAll(sectionOf(crew, 'Handoff contract'), ['work only from their brief'], 'Handoff contract');
 });
+
+test('C21 no shipped text trips the plugin directory word check', () => {
+  const banned = [
+    /\binstall(s|ed|ing|ation)?\b/i, /\b(download|curl|wget|sudo|chmod)\b/i,
+    /\b(npm|npx|yarn|pnpm|pip|pipx|brew|cargo|apt|node_modules|lockfiles?)\b/i,
+    /\$[A-Za-z_{(]/, /\bCLAUDE_[A-Z_]+/, /settings(\.local)?\.json|\.mcp\.json|\.env\b|\.npmrc|credentials?\b/i,
+    /\b(CLAUDE|AGENTS)\.md\b/, /`(git|rg|ls|find|claude|gh|tmux)\b[^`]*`/, /^\/plugin\b/m,
+  ];
+  for (const path of walk(root)) {
+    if (!/\.(md|json)$/.test(path)) continue;
+    readFileSync(path, 'utf8').split('\n').forEach((line, i) => {
+      for (const re of banned) assert.doesNotMatch(line, re, `${relative(root, path)}:${i + 1}`);
+    });
+  }
+});

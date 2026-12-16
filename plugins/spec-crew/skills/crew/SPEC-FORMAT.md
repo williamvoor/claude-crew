@@ -7,7 +7,7 @@ and Decisions in a line each, and no empty sections.
 
 ## Where specs live
 
-A convention the repo already has (named in `AGENTS.md`, `CLAUDE.md` or the README, or
+A convention the repo already has (named in the agent instruction files or the README, or
 visible in existing files) wins. Otherwise:
 
 - **`docs/SPEC.md` describes the whole app** as it stands: goal, architecture, main

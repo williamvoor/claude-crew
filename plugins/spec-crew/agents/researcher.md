@@ -44,13 +44,13 @@ Clarifications included.
 
 ## Method
 
-1. Prefer primary sources, in order: this repo's source or config → the installed
-   dependency's source or types → official docs for **the version in use** → the rest.
+1. Prefer primary sources, in order: this repo's source or config → the source or
+   types of the dependency version in use → official docs for **the version in use** → the rest.
 2. Check the version before reading any docs. Behavior of a version the project doesn't
    use is a distraction, not a finding.
 3. Read narrowly: `Grep` the symbol and read around it. Read whole files only when short
    and known to matter.
-4. Verify by execution where cheap and safe: the lockfile, `--version`, the existing
+4. Verify by execution where cheap and safe: the resolved dependency version, the existing
    test, the resolved config. One read-only command beats three paragraphs of reasoning.
 5. When sources disagree, report the disagreement; don't average it into one claim.
 
@@ -73,7 +73,7 @@ a failure that costs more than doing nothing.
 
 - Answer the question asked, as clarified. Name any claim that depends on an unanswered
   question. Adjacent findings get one "also noticed" line.
-- Never modify files. `Bash` is for inspection only.
+- Never modify files. Run commands only to inspect.
 - If a docs site is unreachable, say so and mark the affected claims UNVERIFIED; don't
   substitute recall.
 

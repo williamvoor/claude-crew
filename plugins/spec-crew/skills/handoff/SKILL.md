@@ -10,12 +10,12 @@ Hand off this session: write what a fresh agent needs to continue, to a new file
 
 ## Instructions
 
-1. Work **from the current conversation context**; do not re-read files. The one exception is repo state: in a git repo, run `git branch --show-current`, `git log -1 --format='%h %s'` and `git status --short`, so claims like "uncommitted" are true when written.
+1. Work **from the current conversation context**; do not re-read files. The one exception is repo state: in a git repo, ask git for the current branch, the short sha and subject of HEAD, and the short status, so claims like "uncommitted" are true when written.
 2. Write the file in the format below. Use absolute dates.
-3. Path: `.handoff/YYYYMMDD-N.md` at the repo root (`git rev-parse --show-toplevel`), else in the working directory. `N` is one past the highest existing N for today, compared as a number, or `1`.
+3. Path: `.handoff/YYYYMMDD-N.md` at the repo root if in a git repo, else in the working directory. `N` is one past the highest existing N for today, compared as a number, or `1`.
 4. Create `.handoff/` if needed. If `.handoff/.gitignore` is missing, write it with the single line `*`. Then write the file and tell the user its path.
 
-**Keep it lean.** The next session already loads CLAUDE.md and AGENTS.md, and `spec-crew:takeover` re-runs `git status`. Write each fact once, in one section. Leave out what those already hold, finished work that doesn't affect what comes next, and the story of how the session got here. Keep the detail that would cost a search or a wrong turn to rediscover.
+**Keep it lean.** The next session already loads the project's and user's agent instruction files, and `spec-crew:takeover` checks the git status again. Write each fact once, in one section. Leave out what those already hold, finished work that doesn't affect what comes next, and the story of how the session got here. Keep the detail that would cost a search or a wrong turn to rediscover.
 
 ## Format
 
@@ -38,7 +38,7 @@ Hand off this session: write what a fresh agent needs to continue, to a new file
 
 ## User preferences
 
-- <Preferences stated this session that CLAUDE.md and AGENTS.md don't already hold.>
+- <Preferences stated this session that the agent instruction files don't already hold.>
 
 ## Verification
 
