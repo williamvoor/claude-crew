@@ -262,3 +262,25 @@ test('C25 takeover names the branch line as handoff writes it, and excludes the 
   includesAll(takeover, ['`- Branch:` line matches', 'no `- Branch:` line', 'the commits after that sha, up to HEAD'], 'takeover');
   assert.doesNotMatch(takeover, /`Branch:` line/);
 });
+
+test('C26 handoff carries task constraints, not user preferences', () => {
+  const handoff = read('skills/handoff/SKILL.md');
+  const takeover = read('skills/takeover/SKILL.md');
+  for (const text of [handoff, takeover]) assert.doesNotMatch(text, /user preferences/i);
+  includesAll(handoff, ['## Task constraints', 'only what the pending work needs', 'Never record personal details, general preferences or habits'], 'handoff');
+  includesAll(takeover, ['task constraints', 'apply to this work only'], 'takeover');
+});
+
+test('C27 the READMEs give example prompts, troubleshooting and a support channel', () => {
+  const readme = read('README.md');
+  const examples = sectionOf(readme, 'Examples').match(/\/spec-crew:[a-z-]+/g) ?? [];
+  assert.ok(examples.length >= 3, `${examples.length} examples`);
+  for (const e of examples) assert.ok(SKILLS.includes(e.split(':')[1]), e);
+  assert.ok(sectionOf(readme, 'Troubleshooting').length > 100);
+  for (const text of [readme, readRepo('README.md')])
+    includesAll(sectionOf(text, 'Support'), ['https://github.com/williamvoor/claude-crew/issues', 'security'], 'Support');
+});
+
+test('C28 the crew description says when to use it', () => {
+  assert.match(frontmatter(read('skills/crew/SKILL.md')).description, /\bUse (when|for)\b/);
+});

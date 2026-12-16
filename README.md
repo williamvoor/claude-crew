@@ -123,6 +123,10 @@ flowchart LR
 
 Read-only roles (scout, researcher, refuter) have no edit tools, but they keep `Bash`, so they can still write through the shell.
 
+## Support
+
+Report problems and ask questions in [GitHub issues](https://github.com/williamvoor/claude-crew/issues). For a security problem, open an issue that asks for a private contact, and leave the details out of it.
+
 ## Credits
 
 A Claude-only descendant of lingua-franca, which covers other harnesses.

@@ -1,6 +1,6 @@
 ---
 name: crew
-description: Multi-agent pipeline for non-trivial code changes — you orchestrate; scout for locations, researcher for facts, builder to implement a spec, refuter for adversarial review, debugger for root cause.
+description: Multi-agent pipeline for non-trivial code changes — you orchestrate; scout for locations, researcher for facts, builder to implement a spec, refuter for adversarial review, debugger for root cause. Use when the user asks to build, change or fix something that spans several files or needs a written spec; not for small edits or questions.
 ---
 
 # Crew

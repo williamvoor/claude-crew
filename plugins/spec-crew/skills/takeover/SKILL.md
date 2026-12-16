@@ -21,7 +21,7 @@ Take over from a previous session. `spec-crew:handoff` writes a handoff to `.han
    Separately, if the date in the filename is more than 7 days ago, say how old the handoff is.
 4. **Present the agenda.** Show, briefly:
    - one line on what the last session did;
-   - the decisions and user preferences, which still apply unless the user says otherwise;
+   - the decisions and task constraints, which apply to this work only, unless the user says otherwise;
    - the handover items with their statuses, updated where the drift check shows an item is already done;
    - the open questions for the user.
 5. **Ask which to start.** Recommend one item: the first marked `ready`, or, if none is, the first `needs-user` item, since answering it unblocks work. Always offer a last option, **Nothing for now**: stop and return to the prompt. Use the `AskUserQuestion` tool if it is available, with the recommended item first and "(Recommended)" at the end of its label, and "Nothing for now" last. The tool takes two to four options, so:
@@ -32,6 +32,6 @@ Take over from a previous session. `spec-crew:handoff` writes a handoff to `.han
    Without the tool, ask in markdown as a numbered list, with "Nothing for now" as the last entry.
 6. **Start the chosen item with `spec-crew:crew`.**
    - If the user picks "Nothing for now", stop: do nothing more and return to the prompt.
-   - Otherwise, invoke the `spec-crew:crew` skill with the chosen item as the task, plus the decisions, user preferences, gotchas and key files from the handoff that bear on it. If the item was `needs-user`, include the user's answer. If `spec-crew:crew` can't be invoked, say so and ask the user to run `/spec-crew:crew` themselves.
+   - Otherwise, invoke the `spec-crew:crew` skill with the chosen item as the task, plus the decisions, task constraints, gotchas and key files from the handoff that bear on it. If the item was `needs-user`, include the user's answer. If `spec-crew:crew` can't be invoked, say so and ask the user to run `/spec-crew:crew` themselves.
    - Do this even for small items; `spec-crew:crew` itself decides whether to delegate.
 7. Do not modify the handoff file.

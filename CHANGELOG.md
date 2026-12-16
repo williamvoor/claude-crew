@@ -4,6 +4,12 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 
 ## Unreleased
 
+## 0.2.1
+
+- `handoff` no longer records user preferences. A **Task constraints** section holds only the requirements for the pending work, and `takeover` applies them to that work only.
+- The plugin README has example prompts, troubleshooting and a support link.
+- The `crew` description says when to use it.
+
 ## 0.2.0
 
 - Renamed the plugin to `spec-crew`, because `crew` clashes with another organization's plugin in the Claude plugin directory. Skills and agents are now `/spec-crew:<skill>` and `spec-crew:<agent>`, and new installs use `spec-crew@claude-crew`. Existing `crew@claude-crew` installs should migrate on the next `claude plugin marketplace update claude-crew`; if one doesn't, uninstall `crew@claude-crew` and install `spec-crew@claude-crew`.

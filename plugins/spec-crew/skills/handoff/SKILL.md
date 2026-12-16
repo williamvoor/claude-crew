@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Hand off the current session, as an alternative to compacting the context. Writes .handoff/YYYYMMDD-N.md with repo state, a summary, decisions, user preferences, verification, gotchas, key files and an ordered handover, so a fresh session can continue with spec-crew:takeover.
+description: Hand off the current session, as an alternative to compacting the context. Writes .handoff/YYYYMMDD-N.md with repo state, a summary, decisions, task constraints, verification, gotchas, key files and an ordered handover, so a fresh session can continue with spec-crew:takeover.
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,8 @@ Hand off this session: write what a fresh agent needs to continue, to a new file
 4. Create `.handoff/` if needed. If `.handoff/.gitignore` is missing, write it with the single line `*`. Then write the file and tell the user its path.
 
 **Keep it lean.** The next session already loads the project's and user's agent instruction files, and `spec-crew:takeover` checks the git status again. Write each fact once, in one section. Leave out what those already hold, finished work that doesn't affect what comes next, and the story of how the session got here. Keep the detail that would cost a search or a wrong turn to rediscover.
+
+**Record only what the pending work needs.** Never record personal details, general preferences or habits of the user, or conversation unrelated to the work.
 
 ## Format
 
@@ -36,9 +38,9 @@ Hand off this session: write what a fresh agent needs to continue, to a new file
 
 - <What was decided>, because <why>. Rejected: <alternative and why>.
 
-## User preferences
+## Task constraints
 
-- <Preferences stated this session that the agent instruction files don't already hold.>
+- <Requirements the user set for the pending work that the agent instruction files don't already hold, e.g. "keep the public API unchanged".>
 
 ## Verification
 
@@ -66,6 +68,6 @@ Open questions:
 Rules:
 
 - **Repo state**: outside a git repo, write `Not a git repo` and omit the three lines. Detached HEAD: `Branch: (detached)`; no commits: `HEAD: (no commits)`. Keep the `Branch:` label exactly; `spec-crew:takeover` matches on it.
-- Omit **User preferences**, **Gotchas** or **Open questions** when empty.
+- Omit **Task constraints**, **Gotchas** or **Open questions** when empty.
 - **Key files**: only those the next agent needs, not ones read for background. Add line numbers where they save a search.
 - **Handover**: pending items only. `blocked` names what it waits on; `needs-user` names the decision.
