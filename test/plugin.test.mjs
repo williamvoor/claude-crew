@@ -246,3 +246,14 @@ test('C22 crew answers a researcher itself and never invents a fact', () => {
   const section = sectionOf(read('skills/crew/SKILL.md'), "A researcher's clarification");
   includesAll(section, ['Answer it yourself', 'not consulted while the agent runs', 'choose one', 'never invent it', "say it's unknown", 'before writing the spec'], 'clarification');
 });
+
+test('C24 crew tells named scouts and refuters that their reply is delivered', () => {
+  includesAll(sectionOf(read('skills/crew/SKILL.md'), 'Handoff contract'), ['named scout or refuter', 'your final reply is delivered automatically'], 'Handoff contract');
+});
+
+test('C25 takeover names the branch line as handoff writes it, and excludes the recorded commit from drift', () => {
+  const takeover = read('skills/takeover/SKILL.md');
+  assert.match(read('skills/handoff/SKILL.md'), /^- Branch: </m);
+  includesAll(takeover, ['`- Branch:` line matches', 'no `- Branch:` line', 'the commits after that sha, up to HEAD'], 'takeover');
+  assert.doesNotMatch(takeover, /`Branch:` line/);
+});
