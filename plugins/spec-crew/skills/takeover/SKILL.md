@@ -10,14 +10,14 @@ Take over from a previous session. `spec-crew:handoff` writes a handoff to `.han
 
 ## Instructions
 
-1. **Find the handoff.** Look in `.handoff/` at the repo root (`git rev-parse --show-toplevel`) in a git repo, else in the working directory. Consider only files whose names match `^\d{8}-\d+\.md$` (`YYYYMMDD-N.md`); ignore anything else. If there are none, say so and stop. Otherwise pick in this order:
+1. **Find the handoff.** Look in `.handoff/` at the repo root in a git repo, else in the working directory. Consider only files whose names match `^\d{8}-\d+\.md$` (`YYYYMMDD-N.md`); ignore anything else. If there are none, say so and stop. Otherwise pick in this order:
    1. Keep only the files with the latest date.
-   2. Among those, keep the ones whose `Branch:` line matches `git branch --show-current`. If no file matches (other branches, detached HEAD, no `Branch:` line, or not a git repo), keep them all.
+   2. Among those, keep the ones whose `Branch:` line matches the current git branch. If no file matches (other branches, detached HEAD, no `Branch:` line, or not a git repo), keep them all.
    3. Take the highest N, compared as a number (so `-10` beats `-9`).
 
    If other files share the latest date, mention them by path and branch.
 2. **Read it.** Read only the handoff. Do not read its key files yet; read them when the chosen task needs them.
-3. **Check for drift.** If the handoff records a HEAD sha and this is a git repo, run `git log --oneline <sha>..HEAD` and `git status --short`, and compare them with the handoff's repo state. Report what no longer matches: new commits, files now committed or reverted, a different branch. If the sha is unknown (rebased, or another clone), say so and compare only the status. Skip this step outside a git repo.
+3. **Check for drift.** If the handoff records a HEAD sha and this is a git repo, list the commits from that sha to HEAD and the short git status, and compare them with the handoff's repo state. Report what no longer matches: new commits, files now committed or reverted, a different branch. If the sha is unknown (rebased, or another clone), say so and compare only the status. Skip this step outside a git repo.
    Separately, if the date in the filename is more than 7 days ago, say how old the handoff is.
 4. **Present the agenda.** Show, briefly:
    - one line on what the last session did;

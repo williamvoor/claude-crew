@@ -4,12 +4,6 @@ A Claude Code plugin that runs non-trivial code changes through a small crew of 
 
 It hands each job to the cheapest model that can do it well: `spec-crew:scout` (Haiku) finds the code, `spec-crew:researcher` (Sonnet) establishes the facts, `spec-crew:builder` (Opus) implements the spec, `spec-crew:refuter` (Sonnet) tries to break it, and `spec-crew:debugger` (Opus) root-causes bugs that survive two fixes.
 
-## Install
-
-```
-/plugin install spec-crew --marketplace williamvoor/claude-crew
-```
-
 ## Skills
 
 - `/spec-crew:crew` runs the pipeline.
@@ -18,4 +12,4 @@ It hands each job to the cheapest model that can do it well: `spec-crew:scout` (
 
 The grilling, grill-with-docs and domain-modeling skills are derived from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT); see `NOTICE.md`.
 
-For installation, an example run and how it works, see the [full README](https://github.com/williamvoor/claude-crew#readme).
+For setup, an example run and how it works, see the [full README](https://github.com/williamvoor/claude-crew#readme).

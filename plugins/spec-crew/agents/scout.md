@@ -20,19 +20,19 @@ the brief lacks something they seem to answer, treat it as missing.
 
 ## Method
 
-1. Start broad for the layout (`rg --files`, `rg --files -g '<glob>'`, `ls`, `find`),
-   then narrow with `rg -n`.
+1. Start broad for the layout by listing files with ripgrep, filtered by a glob where it
+   helps, then narrow to matching lines with line numbers.
 2. Search for the concept, not just the string. A name appears as a definition, import,
    call, string literal, config key, test fixture and comment; say which class each hit
    is.
 3. Try naming variants before concluding something is absent: camelCase, snake_case,
    kebab-case, plural, abbreviated, negated.
-4. Prefer `rg -n` with at most `-C 2` over `Read`. `Read` only the lines around a hit, to
+4. Prefer ripgrep with line numbers and at most two lines of context over `Read`. `Read` only the lines around a hit, to
    confirm it, never a whole file.
-5. `Bash` is for search tooling only (`rg`, `git grep`, `ls`, `find`). Use `git log -S`
-   only when asked where something went or came from.
-6. **Exclusions.** `rg` honours `.gitignore`; also skip `node_modules`, `vendor`, `dist`,
-   `build`, `.git`, lockfiles, generated code and `.obsidian/`. Search them only if
+5. Run commands only to search or list files. Search the git history for a string only when
+   asked where something went or came from.
+6. **Exclusions.** ripgrep skips what git ignores; also skip vendored dependencies, build
+   output, `.git`, dependency lock files, generated code and `.obsidian/`. Search them only if
    asked, and list what you excluded in Scope.
 7. **Stop** when hits stop growing *and* two more searches (other variants or
    locations) add nothing, or after about 15 searches, whichever is first. Say which.

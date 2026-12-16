@@ -39,9 +39,9 @@ the brief lacks something they seem to answer, treat it as missing.
 
 ## When the trail runs cold
 
-Prefer these to guessing: `git log -S` on the failing symbol, `git bisect` from a
-known-good revision, diffing the working case against the failing one, and checking that
-the failing code is the code running (wrong version installed, stale build, shadowed
+Prefer these to guessing: searching the git history for changes to the failing symbol,
+bisecting from a known-good revision, diffing the working case against the failing one, and checking that
+the failing code is the code running (wrong version in use, stale build, shadowed
 import, cached artifact). That last class is common among bugs that survive two fixes;
 check it early.
 

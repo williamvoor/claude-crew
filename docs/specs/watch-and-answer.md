@@ -1,6 +1,6 @@
 # Watch agents in split panes, and answer them while they run
 
-Status: built 2026-12-16, not yet released.
+Status: built 2026-12-16, released in 0.2.0.
 
 ## Goal
 
