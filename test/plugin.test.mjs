@@ -241,3 +241,8 @@ test('C21 no shipped text trips the plugin directory word check', () => {
     });
   }
 });
+
+test('C22 crew answers a researcher itself and never invents a fact', () => {
+  const section = sectionOf(read('skills/crew/SKILL.md'), "A researcher's clarification");
+  includesAll(section, ['Answer it yourself', 'not consulted while the agent runs', 'choose one', 'never invent it', "say it's unknown", 'before writing the spec'], 'clarification');
+});

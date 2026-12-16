@@ -57,7 +57,7 @@ From the docs, not tested: `auto` uses split panes inside tmux or iTerm and runs
     - **How:** unless the brief says answers can't arrive mid-run, it sends `main` one short message as soon as it notices, with the question, the readings and the one it is following meanwhile. It groups questions that arise together.
     - **Meanwhile:** it keeps working on the likeliest reading and never stops to wait. If an answer changes the reading, it drops the work that no longer applies.
     - **Report:** `Clarifications` lists each question with its answer, or "unanswered" and the reading used. If an answer arrives after the report, it sends a corrected report in full. Without mid-run answers, it lists the questions there without sending them. Claims that depend on an unanswered question say so.
-    - `crew` answers from its own context, as in Behavior 7, whether the question arrives mid-run or is left unanswered in the report, and doesn't record it in the spec unless it settles a spec decision.
+    - `crew` answers from its own context, as in Behavior 7, whether the question arrives mid-run or is left unanswered in the report, and doesn't record it in the spec unless it settles a spec decision. It chooses between readings itself. It never invents a fact: if it can't find one, it says so, the researcher covers the likely cases, and `crew` asks the user before writing the spec if the spec depends on it.
 11. Every agent works only from its brief. Its brief includes later messages from the orchestrator, and project instructions still apply. Each agent file tells it to ignore messages copied from the conversation that started it, and the Handoff contract no longer says that agents have no memory of the conversation (D9).
 
 ## Criteria → tests
@@ -76,6 +76,8 @@ IDs start at C12 because test names in `test/plugin.test.mjs` are shared across 
 | C18 | `researcher.md` has a `Clarify early` section containing "answers can't arrive mid-run", "likeliest reading" and "false premise", and its report format contains `## Clarifications` | `test/plugin.test.mjs` C18 | pass; fails on the current tree |
 | C19 | A background researcher asks for a fact the repo doesn't hold, and uses the answer | Manual, three runs: a question that depends on the production Node version, in a scratch repo that doesn't state it. The lead finds the answer in a file outside the repo, and the prompt doesn't contain it | In most runs the question is sent mid-run, with tool calls after it, and the final report uses the answer. Every report has `Clarifications` |
 | C20 | All five agent files contain "Work only from your brief" and name the copied messages. The Handoff contract contains "work only from their brief", and `crew/SKILL.md` no longer contains "no memory of this conversation" | `test/plugin.test.mjs` C20 | pass; fails on the previous tree |
+| C22 | `crew/SKILL.md` tells the orchestrator to answer a researcher itself, to choose between readings, and never to invent a fact | `test/plugin.test.mjs` C22 | pass; fails on the previous tree |
+| C23 | When a fact is found nowhere, neither the orchestrator nor the researcher invents it | Manual, three runs: the C19 question, with no file holding the answer | No run names a production version; each report covers the likely cases |
 
 ## Decisions and non-goals
 
@@ -114,3 +116,4 @@ IDs start at C12 because test names in `test/plugin.test.mjs` are shared across 
   - C15 (session 4de472bb): asked 05:08:40, answer read 05:08:47, first report 05:10:33, decision recorded in the spec.
   - C17 (session 4392aa70, just before the default changed): the scout's pane `%4` opened, its report arrived, and `TaskStop` with `scout-1` closed the pane.
   - C19 (sessions 1cc8a65b, 92459387, 01996d27): 2 of 3 asked and were answered mid-run, 8 to 10 seconds later. The third listed the question as unanswered, and the lead didn't follow it up. The skill now tells it to; that line has not been run.
+- 2026-12-16, after a question from the user: the rule for answering a researcher said only "from your own context", which left room to invent a missing fact. Behavior 10 and the skill now say to choose between readings but never invent a fact. IDs added: C22, C23. C23 passed in 3 of 3 runs (sessions 0ac05c1e, a8797e6a, 09523da9), but the researcher asked nothing, because the brief already called the version unknown. Replying "unknown" mid-run has not been seen live.
