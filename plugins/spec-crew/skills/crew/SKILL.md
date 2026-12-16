@@ -57,8 +57,10 @@ keeps working. The scout names the reading it didn't pursue, and the refuter lis
 Spec issues.
 
 The builder, debugger and researcher send questions while they run. In the brief of a
-**named** one, add: "answers can't arrive mid-run". After starting an agent, end your turn
-or do work that doesn't depend on the agent; its question reaches you either way.
+**named** one, add: "answers can't arrive mid-run". In the brief of a named scout or refuter,
+which can't send messages, add: "your final reply is delivered automatically". After starting
+an agent, end your turn or do work that doesn't depend on the agent; its question reaches you
+either way.
 
 Briefs carry **locations, not contents**: name the path and range, never paste a file.
 Reports carry **findings, not transcripts**. A location you hold and don't pass down is
