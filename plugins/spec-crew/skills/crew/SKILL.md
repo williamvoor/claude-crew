@@ -28,15 +28,67 @@ independent judgment. Send a scout for any search whose locations you don't know
 however small. For other roles, do it yourself when you know where to look and it takes
 under about three tool calls.
 
+### Background or pane
+
+Start every agent **without a `name`**. It runs in the background, where it reads messages
+between its tool calls. Message or resume it by the agent ID in the Agent result.
+
+An agent in a split pane reads messages only after its turn ends, so open panes only when
+the user has asked to watch agents, in the session or in their instructions, and the Agent
+tool offers `name`:
+
+- Name the scout, researcher and refuter. Name the builder or debugger only if the user
+  asks to watch that one, and tell them it can't be answered mid-run.
+- Keep each name unique in the session (`scout-1`, `refuter-2`), message the agent by it,
+  and stop it with `TaskStop`, giving its name, once it has reported and you won't resume
+  it. That closes its pane.
+- If starting a named agent returns an error, or the user reports a pane with no agent in
+  it, start that agent again without a `name` and say so.
+
 ## Handoff contract
 
-Sub-agents start with **no memory of this conversation**. Every brief states the goal,
-the acceptance criteria, the known paths or entry points, what is out of scope, and
-that on an ambiguity they stop and report, never guess.
+Sub-agents **work only from their brief**. Claude Code may copy some of the user's messages
+to them, but they are told to ignore those, so never rely on it. Every brief states the goal,
+the acceptance criteria, the known paths or entry points, what is out of scope, the
+decisions already made and any context the agent would otherwise have to ask for. On
+an ambiguity that changes the outcome, the builder and the debugger ask or stop with a
+`Needs decision` block rather than guess. The researcher asks for clarification early and
+keeps working. The scout names the reading it didn't pursue, and the refuter lists it under
+Spec issues.
+
+The builder, debugger and researcher send questions while they run. In the brief of a
+**named** one, add: "answers can't arrive mid-run". After starting an agent, end your turn or do work that doesn't depend
+on the agent; its question reaches you either way.
 
 Briefs carry **locations, not contents**: name the path and range, never paste a file.
 Reports carry **findings, not transcripts**. A location you hold and don't pass down is
 rediscovered at the next agent's price.
+
+### Needs decision
+
+A builder or debugger sends a `Needs decision` block mid-run, or opens its report with
+one: a question, options, a recommendation and what is blocked.
+
+1. Decide it yourself from the spec, the brief, the code and your own context; the user
+   is not consulted. If no option is clearly better, take the agent's recommendation or
+   the option easiest to reverse, and name the decision in your report to the user.
+2. Send the answer, and nothing else, to **the same agent** with `SendMessage`. This
+   answers a running agent and resumes one that stopped. If you can't message it, brief a
+   fresh one with the spec, the answer and its report so far.
+3. Answer each question once. If a report's block is marked "already sent" and you have
+   answered it, send nothing: the queued answer resumes the agent.
+4. When the agent's completion notification arrives, record each answer in the spec before
+   anything else, under Decisions, or under Revisions once the build is under way. Don't
+   edit the spec while the agent runs.
+
+A background agent reads the answer while it works. For an agent in a pane, answers can't
+arrive mid-run; it reads them when its turn ends.
+Answer soon after a report: a sub-agent's prompt cache expires after about 5 minutes by
+default.
+
+A researcher's clarification is lighter: answer it the same way, from your own context,
+whether it arrives mid-run or is listed as unanswered in the report, and
+record it only if it settles a spec decision.
 
 ## Pipeline
 
@@ -80,8 +132,8 @@ rediscovered at the next agent's price.
    - your context is filling, and a fresh agent is worth it.
 
    Otherwise build it yourself: read what you need, write tests alongside, run them.
-   Hand a builder the spec and nothing it must guess; read its Deviations, Assumptions
-   and Not done first. If the build forces a change of plan, amend the spec **before**
+   Hand a builder the spec and nothing it must guess; read its `Needs decision` first,
+   then its Deviations, Assumptions and Not done. If the build forces a change of plan, amend the spec **before**
    refuting, and say so.
 5. **Refute** — `refuter` gets **the spec and the diff or commit range, never the
    builder's summary**, which would hand it the builder's blind spots. Refute your own

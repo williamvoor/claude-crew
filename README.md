@@ -19,9 +19,27 @@ Skills are namespaced by the plugin name: `/spec-crew:grilling`, `/spec-crew:han
 
 To update, run `claude plugin marketplace update claude-crew`, then `claude plugin update spec-crew@claude-crew`.
 
+### Watch the agents
+
+`crew` runs its agents in the background, where the builder, debugger and researcher can ask the orchestrator a question and get the answer while they work. To watch one, or message it yourself, select it in the agent panel below the prompt (arrow keys, then Enter). This needs no setup, but `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` must be off: with it on, the orchestrator waits for each agent, and questions are answered only after the agent stops.
+
+To see agents in split panes instead:
+
+1. Add this to your Claude Code `settings.json`:
+   ```json
+   {
+     "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" },
+     "teammateMode": "auto"
+   }
+   ```
+2. Start Claude Code inside tmux. In iTerm2, `tmux -CC` shows tmux panes as native ones.
+3. Ask `crew` to show its agents in panes.
+
+An agent in a pane can't be answered until its turn ends, so `crew` keeps the builder and debugger in the background unless you ask to watch them. In iTerm2 without tmux, a pane can open with no agent in it; tell `crew` and it starts that agent in the background. Agent teams are experimental and use more tokens.
+
 ## How it works
 
-The main session is the **orchestrator**. It plans, writes the spec, delegates, triages and integrates. Sub-agents start with no memory of the conversation, so each brief carries the goal, acceptance criteria, known paths and what is out of scope.
+The main session is the **orchestrator**. It plans, writes the spec, delegates, triages and integrates. Sub-agents work only from their brief, so it carries the goal, acceptance criteria, known paths and what is out of scope.
 
 **See a real run:** a scout, researcher, builder and refuter add per-project themes to an app and show the refuter's actual findings. [Read the example run](docs/example-run.md).
 
