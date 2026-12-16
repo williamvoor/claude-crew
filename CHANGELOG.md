@@ -9,7 +9,7 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 - Renamed the plugin to `spec-crew`, because `crew` clashes with another organization's plugin in the Claude plugin directory. Skills and agents are now `/spec-crew:<skill>` and `spec-crew:<agent>`, and new installs use `spec-crew@claude-crew`. Existing `crew@claude-crew` installs should migrate on the next `claude plugin marketplace update claude-crew`; if one doesn't, uninstall `crew@claude-crew` and install `spec-crew@claude-crew`.
 - The plugin moved to `plugins/spec-crew/` so it can be submitted to the Claude plugin directory.
 - The builder and debugger no longer guess when a choice their brief doesn't settle would change the outcome. They send a `Needs decision` block and carry on with unaffected work, or stop and return it. `crew` decides it without asking the user and answers the same agent, and its briefs carry the decisions already made.
-- The researcher now asks for clarification early, keeps working on the likeliest reading, and lists its questions in the report.
+- The researcher now asks for clarification early, keeps working on the likeliest reading, and lists its questions in the report. `crew` answers it without asking the user, and says when a fact is unknown instead of inventing one.
 - Every agent is told to work only from its brief and to ignore messages Claude Code copies from the main conversation.
 - `crew` runs its agents in the background by default and opens them in split panes when you ask to watch. The README explains the setup.
 - The text shipped with the plugin no longer contains install steps or shell commands, which the plugin directory's automated review refuses. Setup is in the repository README.

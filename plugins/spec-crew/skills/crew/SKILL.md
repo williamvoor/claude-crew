@@ -57,8 +57,8 @@ keeps working. The scout names the reading it didn't pursue, and the refuter lis
 Spec issues.
 
 The builder, debugger and researcher send questions while they run. In the brief of a
-**named** one, add: "answers can't arrive mid-run". After starting an agent, end your turn or do work that doesn't depend
-on the agent; its question reaches you either way.
+**named** one, add: "answers can't arrive mid-run". After starting an agent, end your turn
+or do work that doesn't depend on the agent; its question reaches you either way.
 
 Briefs carry **locations, not contents**: name the path and range, never paste a file.
 Reports carry **findings, not transcripts**. A location you hold and don't pass down is
@@ -86,9 +86,17 @@ arrive mid-run; it reads them when its turn ends.
 Answer soon after a report: a sub-agent's prompt cache expires after about 5 minutes by
 default.
 
-A researcher's clarification is lighter: answer it the same way, from your own context,
-whether it arrives mid-run or is listed as unanswered in the report, and
-record it only if it settles a spec decision.
+### A researcher's clarification
+
+Answer it yourself, with `SendMessage` to the same agent, whether it arrives mid-run or is
+listed as unanswered in the report. The user is not consulted while the agent runs.
+
+- If it asks which reading you meant, choose one.
+- If it asks for a fact you can't find in the code or your own context, never invent it:
+  say it's unknown and have the researcher cover the likely cases. If the spec depends on
+  that fact, ask the user before writing the spec.
+
+Record the answer only if it settles a spec decision.
 
 ## Pipeline
 
