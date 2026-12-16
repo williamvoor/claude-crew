@@ -160,3 +160,69 @@ test('C9 no file outside the historical records still uses the old plugin name',
   }
   assert.doesNotMatch(unreleased.replace(/`crew@claude-crew`/g, ''), old, 'CHANGELOG Unreleased');
 });
+
+test('C10 builder and debugger can return a decision; crew answers and resumes', () => {
+  for (const agent of ['builder', 'debugger']) {
+    const text = read(`agents/${agent}.md`);
+    const block = text.split(/^## Needs decision$/m)[1]?.split(/^## /m)[0];
+    assert.ok(block, `${agent} has a Needs decision section`);
+    for (const line of ['Question:', 'Options:', 'Recommendation:', 'Blocked:']) assert.ok(block.includes(line), `${agent}: ${line}`);
+    assert.match(block, /rest of the report follows/, `${agent}: rest of report`);
+  }
+  const crew = read('skills/crew/SKILL.md');
+  const section = crew.split(/^### Needs decision$/m)[1];
+  assert.ok(section, 'crew has a Needs decision subsection');
+  assert.match(section.split(/^##/m)[0], /SendMessage/);
+  assert.doesNotMatch(section.split(/^##/m)[0], /AskUserQuestion|ask the user/i, 'crew decides; it never asks the user');
+  assert.doesNotMatch(crew, /stop and report, never guess/);
+  assert.match(crew, /read its `Needs decision` first/);
+});
+
+const flat = (s) => s.replace(/\s+/g, ' ');
+const sectionOf = (text, heading) => {
+  const rest = text.split(new RegExp(`^#+ ${heading}$`, 'm'))[1];
+  assert.ok(rest, `has a ${heading} section`);
+  return flat(rest.split(/^#+ /m)[0]);
+};
+const includesAll = (text, phrases, where) => {
+  for (const p of phrases) assert.ok(text.includes(p), `${where}: ${p}`);
+};
+
+test('C12 only the builder, debugger and researcher can message; the first two ask or stop', () => {
+  for (const agent of AGENTS) {
+    const tools = frontmatter(read(`agents/${agent}.md`)).tools.split(/,\s*/);
+    assert.equal(tools.includes('SendMessage'), ['builder', 'debugger', 'researcher'].includes(agent), `${agent}: SendMessage`);
+  }
+  for (const agent of ['builder', 'debugger']) {
+    const [body, report] = read(`agents/${agent}.md`).split(/^## Report format$/m);
+    includesAll(flat(body), ["answers can't arrive mid-run", 'already sent'], `${agent} body`);
+    assert.match(report, /^## Questions asked$/m, `${agent} report format`);
+  }
+});
+
+test('C13 crew runs agents in the background, opens panes on request and answers mid-run', () => {
+  const crew = read('skills/crew/SKILL.md');
+  includesAll(sectionOf(crew, 'Background or pane'), ['without a `name`', 'agent ID', 'unique', 'TaskStop'], 'Background or pane');
+  const decision = sectionOf(crew, 'Needs decision');
+  includesAll(decision, ["answers can't arrive mid-run", 'already sent', 'completion notification arrives'], 'Needs decision');
+  assert.ok(!decision.includes('so an answer sent to a'), 'stale delivery claim');
+});
+
+test('C14 the README explains how to watch agents', () => {
+  includesAll(sectionOf(readRepo('README.md'), 'Watch the agents'), [
+    'CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS', 'teammateMode', 'CLAUDE_CODE_DISABLE_BACKGROUND_TASKS', '"auto"', 'tmux -CC',
+  ], 'README');
+});
+
+test('C18 the researcher asks for clarification early', () => {
+  const text = read('agents/researcher.md');
+  includesAll(sectionOf(text, 'Clarify early'), ["answers can't arrive mid-run", 'likeliest reading', 'false premise'], 'Clarify early');
+  assert.match(text.split(/^## Report format$/m)[1], /^## Clarifications$/m, 'report format');
+});
+
+test('C20 every agent works only from its brief', () => {
+  for (const agent of AGENTS) includesAll(flat(read(`agents/${agent}.md`)), ['Work only from your brief', 'copied from the conversation that started you'], agent);
+  const crew = read('skills/crew/SKILL.md');
+  assert.ok(!crew.includes('no memory of this conversation'), 'stale memory claim');
+  includesAll(sectionOf(crew, 'Handoff contract'), ['work only from their brief'], 'Handoff contract');
+});
