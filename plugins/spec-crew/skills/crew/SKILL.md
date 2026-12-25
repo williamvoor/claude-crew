@@ -23,6 +23,10 @@ The agents ship in this plugin's `agents/` folder. Start them by their qualified
 (`spec-crew:scout`, `spec-crew:researcher`, `spec-crew:builder`, `spec-crew:refuter`, `spec-crew:debugger`), and the
 other skills as `spec-crew:grill-with-docs` and `spec-crew:domain-modeling`.
 
+Never use a fork for one of these roles. A fork inherits this conversation, your model and
+your tools and ignores the role's file, and a forked refuter isn't independent. Forks are
+fine for other side tasks.
+
 **When to delegate:** the search space is unknown, the reading is bulky, or you want an
 independent judgment. Send a scout for any search whose locations you don't know,
 however small. For other roles, do it yourself when you know where to look and it takes
@@ -55,6 +59,9 @@ an ambiguity that changes the outcome, the builder and the debugger ask or stop 
 `Needs decision` block rather than guess. The researcher asks for clarification early and
 keeps working. The scout names the reading it didn't pursue, and the refuter lists it under
 Spec issues.
+
+In a researcher's brief, mark as **key** the claims the spec will depend on; it looks for
+two independent sources for those and one for the rest.
 
 The builder, debugger and researcher send questions while they run. In the brief of a
 **named** one, add: "answers can't arrive mid-run". In the brief of a named scout or refuter,
@@ -138,8 +145,7 @@ Record the answer only if it settles a spec decision.
    - the change spans more than about five files, or adds a module or interface;
    - it writes roughly 500+ new lines, whatever the file count (five new 300-line files
      is a builder job);
-   - it needs bulky reading you haven't done (more than a handful of unopened files);
-   - your context is filling, and a fresh agent is worth it.
+   - it needs bulky reading you haven't done (more than a handful of unopened files).
 
    Otherwise build it yourself: read what you need, write tests alongside, run them.
    Hand a builder the spec and nothing it must guess; read its `Needs decision` first,
@@ -190,8 +196,12 @@ Target: **one review, at most one fix round.**
 
 Caps:
 
-- A second `FAIL` means the spec or the milestone split is wrong, not just the code.
-  Stop patching; rework the spec before building again.
+- After a second `FAIL`, stop. Settle any finding that survived its fix unchanged (next
+  rule); if a BLOCKER is still open, give the user the open findings and your
+  recommendation: fix again, change the spec or stop. The user decides. If they said to
+  run through the milestones, follow your own recommendation and report it at the end, but
+  ask before changing a criterion or a decision in the spec. A third `FAIL` on the same
+  milestone stops and asks even then.
 - A finding that survives a fix round unchanged is a misunderstanding: resolve it with
   the refuter directly, not with another fix round.
 - A bug that survives two fix attempts, or whose symptom doesn't match the obvious
@@ -205,6 +215,12 @@ Caps:
   on the final commit; a failure goes back to whoever built it as a fix round.
 - Never build on an `[UNVERIFIED]` finding: have it verified, or make the uncertainty
   explicit in the spec and code defensively around it.
+- A key claim that the researcher notes under Gaps as having only one source can be built
+  on, but not silently: record it in the spec under Decisions, with its source and what
+  breaks if it's wrong. The decision is to build on it; the claim itself stays open to
+  challenge. Point it out when you show the user the spec, or in your next report to the
+  user if that stop was skipped or has passed. Don't send another researcher for a second
+  source.
 - The refuter checks the diff against the spec; **you** check the spec against the
   intent. A refuter's spec issue is its most valuable finding: route it to the spec, not
   into a code patch.

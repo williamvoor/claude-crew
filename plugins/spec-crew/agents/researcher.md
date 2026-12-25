@@ -53,6 +53,13 @@ Clarifications included.
 4. Verify by execution where cheap and safe: the resolved dependency version, the existing
    test, the resolved config. One read-only command beats three paragraphs of reasoning.
 5. When sources disagree, report the disagreement; don't average it into one claim.
+6. Stop searching once each part of the question has one good source, and don't re-check
+   facts you already have unless sources disagree. A claim the brief marks as **key** needs
+   two independent sources: one that repeats or quotes the first doesn't count. Cite both.
+   For a key claim, direct proof is enough alone: the source code of the version in use, or
+   command output that shows the behavior itself, not a page fetched by a command.
+   After several different searches, a key claim with only one source stays VERIFIED, with
+   a note under Gaps; a part with no source goes under Gaps.
 
 ## The verification tag
 

@@ -284,3 +284,42 @@ test('C27 the READMEs give example prompts, troubleshooting and a support channe
 test('C28 the crew description says when to use it', () => {
   assert.match(frontmatter(read('skills/crew/SKILL.md')).description, /\bUse (when|for)\b/);
 });
+
+test('C30 crew never uses a fork for a crew role', () => {
+  includesAll(sectionOf(read('skills/crew/SKILL.md'), 'Roles'), ['Never use a fork for one of these roles', "a forked refuter isn't independent", 'Forks are fine for other side tasks'], 'Roles');
+});
+
+test('C31 crew does not delegate a build because context is filling', () => {
+  const crew = flat(read('skills/crew/SKILL.md'));
+  assert.doesNotMatch(crew, /context is filling/i);
+  includesAll(crew, ['more than about five files', 'roughly 500+ new lines', "bulky reading you haven't done"], 'build triggers');
+});
+
+test('C32 the researcher stops once each part has enough sources', () => {
+  includesAll(sectionOf(read('agents/researcher.md'), 'Method'), [
+    'Stop searching once each part of the question has one good source', "don't re-check facts you already have unless sources disagree", 'marks as **key** needs two independent sources',
+    "repeats or quotes the first doesn't count", 'Cite both', 'direct proof is enough alone', 'output that shows the behavior itself',
+    'only one source stays VERIFIED', 'no source goes under Gaps',
+  ], 'Method');
+});
+
+test('C34 crew asks the user after a second FAIL', () => {
+  const crew = read('skills/crew/SKILL.md');
+  includesAll(sectionOf(crew, 'Review loop'), [
+    'After a second `FAIL`, stop', 'fix again, change the spec or stop', 'The user decides',
+    'run through the milestones, follow your own recommendation and report it at the end',
+    'ask before changing a criterion or a decision in the spec', 'A third `FAIL` on the same milestone stops and asks even then',
+  ], 'Review loop');
+  assert.doesNotMatch(crew, /Stop patching/);
+});
+
+test('C35 crew marks key claims for the researcher', () => {
+  includesAll(sectionOf(read('skills/crew/SKILL.md'), 'Handoff contract'), ["In a researcher's brief, mark as **key**", 'the spec will depend on'], 'Handoff contract');
+});
+
+test('C37 crew discloses a key claim with only one source', () => {
+  includesAll(sectionOf(read('skills/crew/SKILL.md'), 'Verification'), [
+    'under Gaps as having only one source', 'not silently: record it in the spec under Decisions', "its source and what breaks if it's wrong",
+    'the claim itself stays open to challenge', 'Point it out when you show the user the spec', 'in your next report to the user if that stop was skipped or has passed', "Don't send another researcher for a second source",
+  ], 'Verification');
+});
