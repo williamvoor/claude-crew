@@ -4,6 +4,11 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 
 ## Unreleased
 
+- After a second `FAIL`, `crew` gives you the open findings and a recommendation, and you decide. Before, it always reworked the spec. If you told it to run through the milestones, it follows its own recommendation until a third `FAIL`, but asks before changing a criterion or a decision in the spec.
+- The researcher stops searching once each part of the question has a good source. `crew` marks the claims the spec depends on as key, and those need two independent sources or direct proof. If only one source turns up, `crew` can still build on the claim, but records the risk in the spec and tells you.
+- `crew` never uses a fork for one of its roles.
+- `crew` no longer delegates a build because its own context is filling, which it can't judge.
+
 ## 0.2.1
 
 - `handoff` no longer records user preferences. A **Task constraints** section holds only the requirements for the pending work, and `takeover` applies them to that work only.
