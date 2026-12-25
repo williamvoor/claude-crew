@@ -35,7 +35,7 @@ To see agents in split panes instead:
 2. Start Claude Code inside tmux. In iTerm2, `tmux -CC` shows tmux panes as native ones.
 3. Ask `crew` to show its agents in panes.
 
-An agent in a pane can't be answered until its turn ends, so `crew` keeps the builder and debugger in the background unless you ask to watch them. In iTerm2 without tmux, a pane can open with no agent in it; tell `crew` and it starts that agent in the background. Agent teams are experimental and use more tokens.
+An agent in a pane can't be answered until its turn ends, so `crew` keeps the builder and debugger in the background unless you ask to watch them. In iTerm2 without tmux, a pane can open with no agent in it; tell `crew` and it starts that agent in the background. Agent teams are experimental. Claude Code's docs warn that they use more tokens, because each teammate is a separate session with its own context and a team may keep many running. `crew` gives each pane one task and closes it once the agent reports. In one test, a pane agent cost about the same per request as a background one.
 
 ## How it works
 
