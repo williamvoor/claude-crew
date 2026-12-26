@@ -6,7 +6,7 @@ description: Multi-agent pipeline for non-trivial code changes — you orchestra
 # Crew
 
 You are the **orchestrator**: you plan, write specs, delegate, read reports, make the
-judgment calls and integrate. Delegate bulk searching and reading; step 4 decides who
+judgment calls and integrate. Delegate bulk searching and reading; step 5 decides who
 builds. If the task is unclear, ask the user before starting.
 
 ## Roles
@@ -21,7 +21,7 @@ builds. If the task is unclear, ask the user before starting.
 
 The agents ship in this plugin's `agents/` folder. Start them by their qualified names
 (`spec-crew:scout`, `spec-crew:researcher`, `spec-crew:builder`, `spec-crew:refuter`, `spec-crew:debugger`), and the
-other skills as `spec-crew:grill-with-docs` and `spec-crew:domain-modeling`.
+other skills as `spec-crew:grilling` and `spec-crew:domain-modeling`.
 
 Never use a fork for one of these roles. A fork inherits this conversation, your model and
 your tools and ignores the role's file, and a forked refuter isn't independent. Forks are
@@ -114,7 +114,17 @@ Record the answer only if it settles a spec decision.
    scout, with its locations in the brief, or the researcher repeats the search at a
    higher price. A question about the outside world (library behavior, versions,
    third-party APIs) doesn't need the scout: dispatch both at once.
-3. **Spec** — write it before anything is built, following `SPEC-FORMAT.md` next to this
+3. **Settle decisions** — list the decisions still open that are the user's to make:
+   ambiguous requirements, trade-offs, scope, behavior the request doesn't state. A
+   decision is settled only if the request, the code or the user's answers settle it; your
+   own preference doesn't.
+   - If any are open, call the Skill tool for `spec-crew:grilling` and
+     `spec-crew:domain-modeling` and grill the user on them before writing the spec, in
+     the main session and never in a sub-agent. Record the outcomes under Decisions. If
+     those skills are unavailable, ask the user directly.
+   - If none are open, tell the user so in one line and list the assumptions the spec will
+     rest on. Never skip this step silently.
+4. **Spec** — write it before anything is built, following `SPEC-FORMAT.md` next to this
    file (template, IDs, milestones, where specs live). It is the contract the builder
    implements and the refuter grades, so most build/refute loops are spec gaps.
    Sections: **Goal**; **Files**, with the scout's locations; **Behavior**, including
@@ -129,17 +139,12 @@ Record the answer only if it settles a spec decision.
    offer an ADR"; also its template). A small change gets a short spec in the refuter's
    brief.
 
-   If the spec hinges on decisions only the user can make (ambiguous requirements,
-   trade-offs, scope), run the `spec-crew:grill-with-docs` skill before writing the spec,
-   yourself in the main session and never in a sub-agent, and record the outcomes under Decisions. Without that skill,
-   ask directly. Skip it when the code or the request resolves the ambiguity.
-
    **Stop for approval.** Show the user the spec (its path, or the short spec inline)
-   and wait for an explicit go-ahead before step 4, whoever builds. Asking for the
+   and wait for an explicit go-ahead before step 5, whoever builds. Asking for the
    change, picking an item, or answering grilling questions is not approval of the
    spec. Skip the stop only if the user said, in this session, to build without
    reviewing the spec. If they ask for changes, amend and stop again.
-4. **Build** — choose the builder by size, not because a spec exists. The builder
+5. **Build** — choose the builder by size, not because a spec exists. The builder
    re-reads every existing file you have read; new code costs it nothing. Delegate to
    `builder` only if at least one holds:
    - the change spans more than about five files, or adds a module or interface;
@@ -151,10 +156,10 @@ Record the answer only if it settles a spec decision.
    Hand a builder the spec and nothing it must guess; read its `Needs decision` first,
    then its Deviations, Assumptions and Not done. If the build forces a change of plan, amend the spec **before**
    refuting, and say so.
-5. **Refute** — `refuter` gets **the spec and the diff or commit range, never the
+6. **Refute** — `refuter` gets **the spec and the diff or commit range, never the
    builder's summary**, which would hand it the builder's blind spots. Refute your own
    builds too, unless trivial (a rename, a typo, a one-line config change).
-6. **Triage and integrate** — see the review loop.
+7. **Triage and integrate** — see the review loop.
 
 Skip steps only deliberately; a one-file change with an obvious call site needs no
 scout.
@@ -162,7 +167,7 @@ scout.
 ### Milestones
 
 Split into milestones (`M1`, `M2`, …) only as `SPEC-FORMAT.md` allows. Each milestone
-runs steps 4–6 on its own, with a fresh builder and refuter briefed with the spec and
+runs steps 5–7 on its own, with a fresh builder and refuter briefed with the spec and
 that milestone; fix-round caps and the full-suite rerun
 apply per milestone. Then report it and **stop for the user** before the next, unless they
 said to run through. If the build changed the plan, amend later milestones first.

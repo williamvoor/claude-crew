@@ -4,6 +4,8 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 
 ## Unreleased
 
+- `crew` no longer skips grilling. It pointed at `grill-with-docs`, which only you can start, so it now calls `grilling` and `domain-modeling` itself. Settling decisions is its own pipeline step: `crew` grills you on the open ones, or says there are none and lists its assumptions.
+
 ## 0.3.0-beta.1
 
 - After a second `FAIL`, `crew` gives you the open findings and a recommendation, and you decide. Before, it always reworked the spec. If you told it to run through the milestones, it follows its own recommendation until a third `FAIL`, but asks before changing a criterion or a decision in the spec.
