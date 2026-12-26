@@ -86,12 +86,13 @@ The target is one review and at most one fix round. The user approves the spec b
 flowchart LR
     Start([Task]) --> Loc["1. Locate<br/>scout"]
     Loc --> Facts["2. Facts<br/>researcher"]
-    Facts --> Spec["3. Spec<br/>(grill first if the<br/>user must decide)"]
+    Facts --> Dec["3. Settle decisions<br/>grill the user if<br/>any are open"]
+    Dec --> Spec["4. Spec"]
     Spec --> Appr{"User<br/>approves?"}
     Appr -- "changes" --> Spec
-    Appr -- yes --> Build["4. Build<br/>orchestrator, or builder<br/>if 5+ files / 500+ lines"]
-    Build --> Ref["5. Refute<br/>spec + diff only"]
-    Ref --> Tri{"6. Triage"}
+    Appr -- yes --> Build["5. Build<br/>orchestrator, or builder<br/>if 5+ files / 500+ lines"]
+    Build --> Ref["6. Refute<br/>spec + diff only"]
+    Ref --> Tri{"7. Triage"}
     Tri -- "fix: one round" --> Build
     Tri -- "spec" --> Spec
     Tri -- "reject / defer" --> Final["Rerun full<br/>test suite"]

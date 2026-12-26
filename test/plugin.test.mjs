@@ -76,7 +76,7 @@ test('C4 no leftovers from other harnesses', () => {
 test('C5 skills refer to skills and agents by qualified name', () => {
   const crew = read('skills/crew/SKILL.md');
   for (const a of AGENTS) assert.match(crew, new RegExp(`spec-crew:${a}\\b`), a);
-  assert.match(crew, /`spec-crew:grill-with-docs` skill/);
+  assert.match(crew, /`spec-crew:grilling`/);
   assert.match(crew, /`spec-crew:domain-modeling` skill/);
   assert.match(read('skills/takeover/SKILL.md'), /`spec-crew:crew` skill/);
   const gwd = read('skills/grill-with-docs/SKILL.md');
@@ -322,4 +322,22 @@ test('C37 crew discloses a key claim with only one source', () => {
     'under Gaps as having only one source', 'not silently: record it in the spec under Decisions', "its source and what breaks if it's wrong",
     'the claim itself stays open to challenge', 'Point it out when you show the user the spec', 'in your next report to the user if that stop was skipped or has passed', "Don't send another researcher for a second source",
   ], 'Verification');
+});
+
+test('C38 crew names no skill the model is barred from invoking', () => {
+  const crew = read('skills/crew/SKILL.md');
+  for (const s of SKILLS) {
+    if (!/^disable-model-invocation: true$/m.test(read(`skills/${s}/SKILL.md`))) continue;
+    assert.doesNotMatch(crew, new RegExp(`spec-crew:${s}(?![a-z-])`), s);
+  }
+});
+
+test('C39 crew settles decisions in its own step and never skips it silently', () => {
+  const pipeline = sectionOf(read('skills/crew/SKILL.md'), 'Pipeline');
+  includesAll(pipeline, [
+    '3. **Settle decisions**', '4. **Spec**', 'list the decisions still open', 'call the Skill tool for `spec-crew:grilling` and `spec-crew:domain-modeling`',
+    'never in a sub-agent', 'If none are open, tell the user so in one line and list the assumptions', 'go-ahead before step 5',
+  ], 'Pipeline');
+  assert.match(flat(read('skills/crew/SKILL.md')), /step 5 decides who builds/);
+  assert.match(flat(read('skills/crew/SKILL.md')), /runs steps 5–7 on its own/);
 });
