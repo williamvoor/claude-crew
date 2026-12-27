@@ -4,12 +4,9 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 
 ## Unreleased
 
-## 0.3.0-beta.2
+## 0.3.0
 
 - `crew` no longer skips grilling. It pointed at `grill-with-docs`, which only you can start, so it now calls `grilling` and `domain-modeling` itself. Settling decisions is its own pipeline step: `crew` grills you on the open ones, or says there are none and lists its assumptions.
-
-## 0.3.0-beta.1
-
 - After a second `FAIL`, `crew` gives you the open findings and a recommendation, and you decide. Before, it always reworked the spec. If you told it to run through the milestones, it follows its own recommendation until a third `FAIL`, but asks before changing a criterion or a decision in the spec.
 - The researcher stops searching once each part of the question has a good source. `crew` marks the claims the spec depends on as key, and those need two independent sources or direct proof. If only one source turns up, `crew` can still build on the claim, but records the risk in the spec and tells you.
 - `crew` never uses a fork for one of its roles.

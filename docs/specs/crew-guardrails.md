@@ -1,6 +1,6 @@
 # Tighten the crew's rules on forks, delegation, repeated failures and research
 
-Status: approved 2026-12-25. Amendment (Behavior 8, C37, D7) approved 2026-12-25.
+Status: approved 2026-12-25. Amendment (Behavior 8, C37, D7) approved 2026-12-25. Released in 0.3.0.
 
 ## Goal
 
