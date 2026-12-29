@@ -4,6 +4,11 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 
 ## Unreleased
 
+## 0.3.2
+
+- `domain-modeling` describes the ADR folder and the repo layout in words instead of paths and folder trees, and two ADR examples are reworded. The plugin directory refused 0.3.1 for text in these files. ADRs still go in the same place.
+- The MIT credit for the derived skills is now only in the plugin's `NOTICE.md`, which has the full licence text. The copies in each skill folder are gone.
+
 ## 0.3.1
 
 - Outside code examples, the skills no longer contain links or web addresses, which made the plugin directory refuse 0.3.0. They name the file or repository instead; the MIT credit is unchanged.

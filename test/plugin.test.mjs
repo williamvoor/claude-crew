@@ -10,7 +10,6 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 const readRepo = (p) => readFileSync(join(repo, p), 'utf8');
 const AGENTS = ['scout', 'researcher', 'builder', 'refuter', 'debugger'];
 const SKILLS = ['crew', 'handoff', 'takeover', 'grilling', 'grill-with-docs', 'domain-modeling'];
-const DERIVED = ['grilling', 'grill-with-docs', 'domain-modeling'];
 
 function frontmatter(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n/);
@@ -55,11 +54,11 @@ test('C2 the five agents have name, description and a model alias', () => {
   }
 });
 
-test('C3 each skill has SKILL.md; derived skills carry NOTICE.md', () => {
+test('C3 each skill has SKILL.md; the only NOTICE.md is at the plugin root', () => {
   assert.deepEqual(readdirSync(join(root, 'skills')).sort(), [...SKILLS].sort());
   for (const s of SKILLS) {
     assert.equal(frontmatter(read(`skills/${s}/SKILL.md`)).name, s);
-    assert.equal(existsSync(join(root, `skills/${s}/NOTICE.md`)), DERIVED.includes(s), s);
+    assert.equal(existsSync(join(root, `skills/${s}/NOTICE.md`)), false, s);
   }
 });
 
@@ -366,12 +365,21 @@ test('C41 no skill or agent has link text outside code blocks', () => {
   assert.deepEqual(found, []);
 });
 
-test('C42 each derived skill keeps its credit and the MIT licence text', () => {
-  const licence = (p) => read(p).split('\n').filter((l) => l.startsWith('>')).join('\n');
-  const full = licence('NOTICE.md');
-  includesAll(full, ['Copyright (c) 2026 Matt Pocock', 'Permission is hereby granted, free of charge', 'THE SOFTWARE IS PROVIDED "AS IS"'], 'NOTICE.md');
-  for (const s of DERIVED) {
-    assert.match(read(`skills/${s}/NOTICE.md`), /mattpocock\/skills/, s);
-    assert.equal(licence(`skills/${s}/NOTICE.md`), full, s);
-  }
+test('C42 the plugin notice keeps the credit and the full MIT licence text', () => {
+  const notice = read('NOTICE.md');
+  assert.match(notice, /mattpocock\/skills/);
+  const mit = (text) => flat(text.slice(text.indexOf('Permission is hereby granted')).replace(/^> ?/gm, ''));
+  const body = mit(read('LICENSE')).trim();
+  assert.ok(body.length > 900, 'LICENSE holds the MIT text');
+  assert.ok(mit(notice).startsWith(body), 'NOTICE.md holds the same MIT text');
+  assert.match(notice, /Copyright \(c\) 2026 Matt Pocock/);
+});
+
+test('C43 skills avoid the text suspected in the 0.3.1 refusal', () => {
+  const suspect = /docs\/adr|\badr\/|mattpocock\/skills|postgres|event-sourc/i;
+  const found = [...walkAll(join(root, 'agents')), ...walkAll(join(root, 'skills'))]
+    .filter((p) => suspect.test(readFileSync(p, 'utf8'))).map((p) => relative(root, p));
+  assert.deepEqual(found, []);
+  includesAll(read('skills/domain-modeling/ADR-FORMAT.md'), ['the `adr` folder inside `docs`', '`0001-slug.md`'], 'ADR-FORMAT.md');
+  includesAll(read('skills/domain-modeling/SKILL.md'), ['the `adr` folder inside `docs`', 'system-wide decisions', 'context-specific decisions'], 'SKILL.md');
 });

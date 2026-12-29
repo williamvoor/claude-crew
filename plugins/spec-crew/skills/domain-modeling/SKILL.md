@@ -9,35 +9,14 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-Most repos have a single context:
+Most repos have a single context: one `CONTEXT.md` at the root, with the ADRs in the `adr` folder inside `docs`.
 
-```
-/
-├── CONTEXT.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
-```
+If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts, and the map points to where each one lives:
 
-If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+- The `adr` folder inside the root `docs` holds system-wide decisions.
+- Each context's own folder, such as `ordering` or `billing` under `src`, holds its `CONTEXT.md` and its own `docs` folder, with an `adr` folder inside for context-specific decisions.
 
-```
-/
-├── CONTEXT-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── CONTEXT.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── CONTEXT.md
-│       └── docs/adr/
-```
-
-Create files lazily: only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create files lazily: only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If there is no `adr` folder, create it when the first ADR is needed.
 
 ## During the session
 
