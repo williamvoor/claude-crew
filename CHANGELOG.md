@@ -4,6 +4,11 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 
 ## Unreleased
 
+## 0.3.1
+
+- Outside code examples, the skills no longer contain links or web addresses, which made the plugin directory refuse 0.3.0. They name the file or repository instead; the MIT credit is unchanged.
+- The refuter only reads. It no longer runs tests, builds or mutation testing, even in a copy or when its brief asks; it lists what only a run can settle, and `crew` runs it when it matters. The rule used to be in the `crew` skill only, which the refuter never sees.
+
 ## 0.3.0
 
 - `crew` no longer skips grilling. It pointed at `grill-with-docs`, which only you can start, so it now calls `grilling` and `domain-modeling` itself. Settling decisions is its own pipeline step: `crew` grills you on the open ones, or says there are none and lists its assumptions.

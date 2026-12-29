@@ -18,9 +18,9 @@ Parts of this plugin are derived from [mattpocock/skills](https://github.com/mat
 |---|---|---|
 | `skills/grilling/SKILL.md` | `skills/productivity/grilling/SKILL.md` | "Word each question so \"yes\" accepts…" replaced by the `AskUserQuestion` paragraph; "with a fresh context window" removed |
 | `skills/grill-with-docs/SKILL.md` | `skills/engineering/grill-with-docs/` | Skill names qualified with the plugin prefix (`spec-crew:grilling`, `spec-crew:domain-modeling`) |
-| `skills/domain-modeling/SKILL.md` | `skills/engineering/domain-modeling/SKILL.md` | GLOSSARY renamed to CONTEXT; description changed |
+| `skills/domain-modeling/SKILL.md` | `skills/engineering/domain-modeling/SKILL.md` | GLOSSARY renamed to CONTEXT; description changed; links to the format files replaced by their names |
 | `skills/domain-modeling/CONTEXT-FORMAT.md` | `GLOSSARY-FORMAT.md` | renamed; GLOSSARY renamed to CONTEXT; further edits |
-| `skills/domain-modeling/ADR-FORMAT.md` | same path | none |
+| `skills/domain-modeling/ADR-FORMAT.md` | same path | one integration example reworded to say "synchronous calls" |
 
 Each derived skill folder also carries its own `NOTICE.md`, so a skill folder copied on its own keeps its credit.
 

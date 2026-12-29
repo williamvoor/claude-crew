@@ -60,6 +60,9 @@ an ambiguity that changes the outcome, the builder and the debugger ask or stop 
 keeps working. The scout names the reading it didn't pursue, and the refuter lists it under
 Spec issues.
 
+The refuter only reads. Never ask the refuter to run, reproduce or mutate anything, and
+don't ask it to prove that a test "really fails": it judges that from the code.
+
 In a researcher's brief, mark as **key** the claims the spec will depend on; it looks for
 two independent sources for those and one for the rest.
 
@@ -216,8 +219,9 @@ Caps:
 
 - A "done" claim, the builder's included, is not evidence; a test command and its
   verbatim output is.
-- The refuter doesn't run tests. When the loop ends, **rerun the full suite yourself**
-  on the final commit; a failure goes back to whoever built it as a fix round.
+- The refuter doesn't run anything. If an unconfirmed suspicion of its would matter, run
+  the command it names yourself before triaging it, in a throwaway copy if it changes
+  files. When the loop ends, **rerun the full suite yourself** on the final commit; a failure goes back to whoever built it as a fix round.
 - Never build on an `[UNVERIFIED]` finding: have it verified, or make the uncertainty
   explicit in the spec and code defensively around it.
 - A key claim that the researcher notes under Gaps as having only one source can be built
