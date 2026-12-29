@@ -1,6 +1,6 @@
 # Attribution
 
-Files in this folder marked below are derived from [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT License:
+Files in this folder marked below are derived from `mattpocock/skills` on GitHub, used under the MIT License:
 
 > MIT License
 >

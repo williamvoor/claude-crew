@@ -1,6 +1,6 @@
 # Attribution
 
-Files in this folder marked below are derived from [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT License:
+Files in this folder marked below are derived from `mattpocock/skills` on GitHub, used under the MIT License:
 
 > MIT License
 >
@@ -14,6 +14,6 @@ Files in this folder marked below are derived from [mattpocock/skills](https://g
 
 ## Derived files and modifications
 
-- `SKILL.md`: GLOSSARY renamed to CONTEXT throughout (`CONTEXT.md`, `CONTEXT-MAP.md`, `CONTEXT-FORMAT.md`); the description changed to match.
+- `SKILL.md`: GLOSSARY renamed to CONTEXT throughout (`CONTEXT.md`, `CONTEXT-MAP.md`, `CONTEXT-FORMAT.md`); the description changed to match; links to the format files replaced by their names.
 - `CONTEXT-FORMAT.md`: renamed from upstream `GLOSSARY-FORMAT.md`, with GLOSSARY renamed to CONTEXT and further edits.
-- `ADR-FORMAT.md`: unmodified.
+- `ADR-FORMAT.md`: one integration example reworded to say "synchronous calls".

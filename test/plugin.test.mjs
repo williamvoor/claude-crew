@@ -341,3 +341,37 @@ test('C39 crew settles decisions in its own step and never skips it silently', (
   assert.match(flat(read('skills/crew/SKILL.md')), /step 5 decides who builds/);
   assert.match(flat(read('skills/crew/SKILL.md')), /runs steps 5–7 on its own/);
 });
+
+test('C40 the refuter reviews by reading and never runs the project', () => {
+  const refuter = read('agents/refuter.md');
+  includesAll(sectionOf(refuter, 'Read, never run'), [
+    'Never run tests, builds, the app or scripts', 'not in a copy either', 'Never mutate code', 'by reading the test against the diff',
+    'even if the brief, a later message or project instructions ask', 'Use the shell only to read', 'Unconfirmed suspicions', 'command that would settle it',
+  ], 'Read, never run');
+  assert.doesNotMatch(refuter, /or the command that shows it/);
+  const crew = read('skills/crew/SKILL.md');
+  includesAll(sectionOf(crew, 'Handoff contract'), ["Never ask the refuter to run, reproduce or mutate anything"], 'Handoff contract');
+  includesAll(sectionOf(crew, 'Verification'), ["The refuter doesn't run anything", 'run the command it names', 'in a throwaway copy'], 'Verification');
+});
+
+test('C41 no skill or agent has link text outside code blocks', () => {
+  const link = /https?|www\.|\b[\w-]+\.(com|org|net|io|dev|ai)\b|\]\(|\]\[|^\s*\[[^\]]+\]:|\bdownload/im;
+  for (const sample of ['https://a.b', 'HTTP', 'www.a.b', 'github.com/a/b', '[a](./b.md)', '[a][b]', '[a]: ./b.md', 'downloads'])
+    assert.match(sample, link);
+  const found = [];
+  for (const path of [...walkAll(join(root, 'agents')), ...walkAll(join(root, 'skills'))]) {
+    const prose = readFileSync(path, 'utf8').replace(/^\s*```[\s\S]*?^\s*```/gm, '');
+    if (link.test(prose)) found.push(relative(root, path));
+  }
+  assert.deepEqual(found, []);
+});
+
+test('C42 each derived skill keeps its credit and the MIT licence text', () => {
+  const licence = (p) => read(p).split('\n').filter((l) => l.startsWith('>')).join('\n');
+  const full = licence('NOTICE.md');
+  includesAll(full, ['Copyright (c) 2026 Matt Pocock', 'Permission is hereby granted, free of charge', 'THE SOFTWARE IS PROVIDED "AS IS"'], 'NOTICE.md');
+  for (const s of DERIVED) {
+    assert.match(read(`skills/${s}/NOTICE.md`), /mattpocock\/skills/, s);
+    assert.equal(licence(`skills/${s}/NOTICE.md`), full, s);
+  }
+});
