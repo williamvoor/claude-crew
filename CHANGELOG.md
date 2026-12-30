@@ -4,6 +4,9 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 
 ## Unreleased
 
+- The READMEs and `NOTICE.md` no longer contain links or web addresses. They name the file or repository instead; the MIT credit is unchanged.
+- The manifest no longer has `homepage` or `documentationUrl`. It keeps `repository`.
+
 ## 0.3.2
 
 - `domain-modeling` describes the ADR folder and the repo layout in words instead of paths and folder trees, and two ADR examples are reworded. The plugin directory refused 0.3.1 for text in these files. ADRs still go in the same place.

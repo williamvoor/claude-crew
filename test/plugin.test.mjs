@@ -32,7 +32,8 @@ test('C1 manifests parse and agree on the plugin name', () => {
   assert.equal(plugin.name, 'spec-crew');
   assert.ok(!plugin.name.startsWith('claude-'));
   assert.ok(plugin.version);
-  assert.equal(plugin.documentationUrl, 'https://github.com/williamvoor/claude-crew#readme');
+  assert.equal(plugin.homepage, undefined);
+  assert.equal(plugin.documentationUrl, undefined);
   assert.equal(market.plugins[0].name, plugin.name);
   assert.equal(market.plugins[0].source, './plugins/spec-crew');
   assert.deepEqual(market.renames, { crew: 'spec-crew' });
@@ -277,7 +278,7 @@ test('C27 the READMEs give example prompts, troubleshooting and a support channe
   for (const e of examples) assert.ok(SKILLS.includes(e.split(':')[1]), e);
   assert.ok(sectionOf(readme, 'Troubleshooting').length > 100);
   for (const text of [readme, readRepo('README.md')])
-    includesAll(sectionOf(text, 'Support'), ['https://github.com/williamvoor/claude-crew/issues', 'security'], 'Support');
+    includesAll(sectionOf(text, 'Support'), ['williamvoor/claude-crew', 'issues', 'security'], 'Support');
 });
 
 test('C28 the crew description says when to use it', () => {
@@ -382,4 +383,19 @@ test('C43 skills avoid the text suspected in the 0.3.1 refusal', () => {
   assert.deepEqual(found, []);
   includesAll(read('skills/domain-modeling/ADR-FORMAT.md'), ['the `adr` folder inside `docs`', '`0001-slug.md`'], 'ADR-FORMAT.md');
   includesAll(read('skills/domain-modeling/SKILL.md'), ['the `adr` folder inside `docs`', 'system-wide decisions', 'context-specific decisions'], 'SKILL.md');
+});
+
+test('C44 the READMEs, notice and manifest have no links except the repository field', () => {
+  const link = /https?:|www\.|\b[\w-]+\.(com|org|net|io|dev|ai)\b|\]\(|\]\[|^\s*\[[^\]]+\]:/im;
+  const { repository, ...manifest } = JSON.parse(read('.claude-plugin/plugin.json'));
+  assert.equal(repository, 'https://github.com/williamvoor/claude-crew');
+  const texts = {
+    'README.md': readRepo('README.md'),
+    'plugin README.md': read('README.md'),
+    'NOTICE.md': read('NOTICE.md'),
+    'plugin.json': JSON.stringify(manifest),
+  };
+  // Mermaid node syntax such as `A(["x"])` is not a link.
+  const found = Object.keys(texts).filter((k) => link.test(texts[k].replace(/^\s*```mermaid[\s\S]*?^\s*```/gm, '')));
+  assert.deepEqual(found, []);
 });

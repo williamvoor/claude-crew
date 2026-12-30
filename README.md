@@ -41,7 +41,7 @@ An agent in a pane can't be answered until its turn ends, so `crew` keeps the bu
 
 The main session is the **orchestrator**. It plans, writes the spec, delegates, triages and integrates. Sub-agents work only from their brief, so it carries the goal, acceptance criteria, known paths and what is out of scope.
 
-**See a real run:** a scout, researcher, builder and refuter add per-project themes to an app and show the refuter's actual findings. [Read the example run](docs/example-run.md).
+**See a real run:** a scout, researcher, builder and refuter add per-project themes to an app and show the refuter's actual findings. The example run is in `docs/example-run.md`.
 
 ```mermaid
 flowchart LR
@@ -126,10 +126,10 @@ Read-only roles (scout, researcher, refuter) have no edit tools, but they keep `
 
 ## Support
 
-Report problems and ask questions in [GitHub issues](https://github.com/williamvoor/claude-crew/issues). For a security problem, open an issue that asks for a private contact, and leave the details out of it.
+Report problems and ask questions in the issues of the `williamvoor/claude-crew` repository on GitHub. For a security problem, open an issue that asks for a private contact, and leave the details out of it.
 
 ## Credits
 
 A Claude-only descendant of lingua-franca, which covers other harnesses.
 
-`grilling`, `grill-with-docs` and `domain-modeling` are derived from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). See [NOTICE.md](plugins/spec-crew/NOTICE.md).
+`grilling`, `grill-with-docs` and `domain-modeling` are derived from `mattpocock/skills` by Matt Pocock (MIT). See `plugins/spec-crew/NOTICE.md`.

@@ -10,7 +10,7 @@ It hands each job to the cheapest model that can do it well: `spec-crew:scout` (
 - `/spec-crew:grilling`, `/spec-crew:grill-with-docs` and `/spec-crew:domain-modeling` sharpen a plan, its terms and its decisions.
 - `/spec-crew:handoff` and `/spec-crew:takeover` let a fresh session continue the work instead of compacting.
 
-For setup, an example run and how it works, see the [full README](https://github.com/williamvoor/claude-crew#readme).
+For setup, an example run and how it works, see the README at the root of the `williamvoor/claude-crew` repository on GitHub.
 
 ## Examples
 
@@ -41,8 +41,8 @@ Save the state of a long session, then continue in a fresh one:
 
 ## Support
 
-Report problems and ask questions in [GitHub issues](https://github.com/williamvoor/claude-crew/issues). For a security problem, open an issue that asks for a private contact, and leave the details out of it.
+Report problems and ask questions in the issues of the `williamvoor/claude-crew` repository on GitHub. For a security problem, open an issue that asks for a private contact, and leave the details out of it.
 
 ## Credits
 
-The grilling, grill-with-docs and domain-modeling skills are derived from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT); see `NOTICE.md`.
+The grilling, grill-with-docs and domain-modeling skills are derived from `mattpocock/skills` (MIT); see `NOTICE.md`.
