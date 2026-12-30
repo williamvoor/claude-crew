@@ -1,6 +1,6 @@
 # Attribution
 
-Parts of this plugin are derived from [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT License:
+Parts of this plugin are derived from `mattpocock/skills`, used under the MIT License:
 
 > MIT License
 >
