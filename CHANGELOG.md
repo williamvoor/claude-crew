@@ -4,6 +4,8 @@ All notable changes to this plugin. Versions match `version` in `plugins/spec-cr
 
 ## Unreleased
 
+## 0.3.3
+
 - The READMEs and `NOTICE.md` no longer contain links or web addresses. They name the file or repository instead; the MIT credit is unchanged.
 - The manifest no longer has `homepage` or `documentationUrl`. It keeps `repository`.
 
